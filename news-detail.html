@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    
+    <!-- SEO Meta Tags - 动态更新 -->
+    <title id="pageTitle">新闻详情 - 佛山彩途金属有限公司</title>
+    <meta name="description" id="pageDescription" content="查看彩途金属最新新闻详情，了解公司动态、行业资讯和技术分享。">
+    <meta name="keywords" id="pageKeywords" content="彩途金属,新闻详情,不锈钢资讯,行业动态">
+    <meta name="author" content="佛山彩途金属有限公司">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" id="ogUrl" content="https://www.caitumetal.com/news-detail.html">
+    <meta property="og:title" id="ogTitle" content="新闻详情 - 佛山彩途金属有限公司">
+    <meta property="og:description" id="ogDescription" content="查看彩途金属最新新闻详情">
+    <meta property="og:image" id="ogImage" content="https://www.caitumetal.com/assets/images/og-news.jpg">
+    
+    <!-- Article Meta -->
+    <meta property="article:published_time" id="articlePublished" content="">
+    <meta property="article:author" id="articleAuthor" content="">
+    <meta property="article:section" id="articleSection" content="">
+    
+    <!-- Canonical -->
+    <link rel="canonical" id="canonical" href="https://www.caitumetal.com/news-detail.html">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/assets/images/common/favicon.png">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+    <link rel="stylesheet" href="/assets/css/print.css" media="print">
+    
+    <!-- News Detail Styles -->
+    <style>
+        /* 面包屑导航 */
+        .breadcrumb {
+            background: var(--bg-light);
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .breadcrumb-list {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        .breadcrumb-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .breadcrumb-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .breadcrumb-link:hover {
+            color: var(--primary-color);
+        }
+        
+        .breadcrumb-separator {
+            color: var(--text-light);
+        }
+        
+        /* 文章头部 */
+        .article-header {
+            padding: 40px 0;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .article-category {
+            display: inline-block;
+            background: var(--primary-light);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+        
+        .article-category.company {
+            background: var(--primary-color);
+        }
+        
+        .article-category.industry {
+            background: var(--secondary-color);
+        }
+        
+        .article-category.tech {
+            background: var(--accent-color);
+        }
+        
+        .article-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            line-height: 1.3;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .article-meta {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            flex-wrap: wrap;
+        }
+        
+        .article-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* 文章内容区域 */
+        .article-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 40px;
+            padding: 40px 0;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .article-main {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .article-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            background: var(--bg-light);
+        }
+        
+        .article-body {
+            padding: 40px;
+        }
+        
+        .article-content {
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+        
+        .article-content h2,
+        .article-content h3,
+        .article-content h4 {
+            color: var(--text-primary);
+            margin: 30px 0 15px 0;
+            font-weight: 600;
+        }
+        
+        .article-content h2 {
+            font-size: 24px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+        
+        .article-content h3 {
+            font-size: 20px;
+            color: var(--primary-color);
+        }
+        
+        .article-content h4 {
+            font-size: 18px;
+        }
+        
+        .article-content p {
+            margin-bottom: 20px;
+        }
+        
+        .article-content ul,
+        .article-content ol {
+            margin-bottom: 20px;
+            padding-left: 30px;
+        }
+        
+        .article-content li {
+            margin-bottom: 8px;
+        }
+        
+        .article-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            margin: 20px 0;
+        }
+        
+        .article-content strong {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        /* 文章标签 */
+        .article-tags {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .tags-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+        
+        .tag-list {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .tag-item {
+            background: var(--bg-light);
+            color: var(--text-secondary);
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .tag-item:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        /* 社交分享 */
+        .article-share {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+        
+        .share-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+        
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .share-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .share-btn.weibo {
+            background: #e6162d;
+            color: white;
+        }
+        
+        .share-btn.wechat {
+            background: #09bb07;
+            color: white;
+        }
+        
+        .share-btn.qq {
+            background: #12b7f5;
+            color: white;
+        }
+        
+        .share-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        /* 侧边栏 */
+        .article-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .sidebar-widget {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 25px;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .widget-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        /* 相关文章 */
+        .related-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .related-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .related-image {
+            width: 80px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+            background: var(--bg-light);
+            flex-shrink: 0;
+        }
+        
+        .related-content {
+            flex: 1;
+        }
+        
+        .related-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+            line-height: 1.4;
+            margin-bottom: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .related-date {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        
+        .related-link {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+        
+        .related-link:hover .related-title {
+            color: var(--primary-color);
+        }
+        
+        /* 热门文章 */
+        .popular-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: var(--radius-sm);
+            transition: background-color 0.3s ease;
+        }
+        
+        .popular-item:hover {
+            background: var(--bg-light);
+        }
+        
+        .popular-rank {
+            width: 24px;
+            height: 24px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        
+        .popular-title {
+            flex: 1;
+            font-size: 14px;
+            color: var(--text-primary);
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .popular-link {
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+        
+        .popular-link:hover .popular-title {
+            color: var(--primary-color);
+        }
+        
+        /* 导航按钮 */
+        .article-navigation {
+            background: var(--bg-light);
+            padding: 30px 0;
+            margin-top: 40px;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .nav-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            background: white;
+            border-radius: var(--radius-lg);
+            text-decoration: none;
+            color: var(--text-primary);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .nav-btn.prev {
+            text-align: left;
+        }
+        
+        .nav-btn.next {
+            text-align: right;
+            flex-direction: row-reverse;
+        }
+        
+        .nav-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .nav-content {
+            flex: 1;
+        }
+        
+        .nav-label {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+        
+        .nav-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+            line-height: 1.3;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .article-title {
+                font-size: 1.8rem;
+            }
+            
+            .article-layout {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 20px 0;
+            }
+            
+            .article-body {
+                padding: 25px;
+            }
+            
+            .article-meta {
+                gap: 15px;
+            }
+            
+            .breadcrumb-list {
+                flex-wrap: wrap;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+            }
+            
+            .nav-btn.next {
+                flex-direction: row;
+            }
+            
+            .share-buttons {
+                gap: 10px;
+            }
+        }
+        
+        /* 打印样式 */
+        @media print {
+            .article-sidebar,
+            .article-navigation,
+            .article-share,
+            .breadcrumb {
+                display: none;
+            }
+            
+            .article-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .article-main {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <!-- Logo -->
+            <a href="/" class="logo" aria-label="佛山彩途金属首页">
+                <img src="/assets/images/common/logo-color.png" alt="佛山彩途金属" width="150" height="50">
+            </a>
+            
+            <!-- Navigation -->
+            <nav role="navigation" aria-label="主导航">
+                <button class="hamburger-menu" aria-label="菜单" aria-expanded="false" aria-controls="nav-menu">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+                
+                <ul class="nav-menu" id="nav-menu" aria-hidden="false">
+                    <li><a href="/" class="nav-link">首页</a></li>
+                    <li><a href="/about.html" class="nav-link">关于我们</a></li>
+                    <li><a href="/products.html" class="nav-link">产品中心</a></li>
+                    <li><a href="/media.html" class="nav-link">媒体中心</a></li>
+                    <li><a href="/news.html" class="nav-link active">新闻中心</a></li>
+                    <li><a href="/factory.html" class="nav-link">工厂实景</a></li>
+                    <li><a href="/contact.html" class="nav-link">联系我们</a></li>
+                    
+                    <!-- Language Switcher -->
+                    <li class="language-switcher">
+                        <button class="lang-btn active" data-lang-switch="zh" aria-label="中文">中文</button>
+                        <button class="lang-btn" data-lang-switch="en" aria-label="English">EN</button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main id="main">
+        <!-- Breadcrumb -->
+        <section class="breadcrumb">
+            <div class="container">
+                <nav class="breadcrumb-list" aria-label="面包屑导航">
+                    <div class="breadcrumb-item">
+                        <a href="/" class="breadcrumb-link">首页</a>
+                        <span class="breadcrumb-separator">→</span>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <a href="/news.html" class="breadcrumb-link">新闻中心</a>
+                        <span class="breadcrumb-separator">→</span>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <span id="breadcrumbCategory">新闻详情</span>
+                    </div>
+                </nav>
+            </div>
+        </section>
+        
+        <!-- Article Header -->
+        <section class="article-header">
+            <div class="container">
+                <div class="article-category" id="articleCategory">公司新闻</div>
+                <h1 class="article-title" id="articleTitle">正在加载新闻内容...</h1>
+                <div class="article-meta">
+                    <div class="article-meta-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M12 1v6M12 17v6M4.22 4.22l4.24 4.24M15.54 15.54l4.24 4.24M1 12h6M17 12h6M4.22 19.78l4.24-4.24M15.54 8.46l4.24-4.24"/>
+                        </svg>
+                        <span id="articleDate">2024-09-10</span>
+                    </div>
+                    <div class="article-meta-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <span id="articleAuthor">彩途金属</span>
+                    </div>
+                    <div class="article-meta-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        <span id="articleViews">1250</span> 次阅读
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Article Content -->
+        <section class="section">
+            <div class="container">
+                <div class="article-layout">
+                    <!-- Main Content -->
+                    <article class="article-main">
+                        <img id="articleImage" src="/assets/images/news/default-news.jpg" alt="新闻配图" class="article-image">
+                        
+                        <div class="article-body">
+                            <!-- Article Content -->
+                            <div class="article-content" id="articleContent">
+                                <p>正在加载新闻内容，请稍候...</p>
+                            </div>
+                            
+                            <!-- Tags -->
+                            <div class="article-tags" id="articleTags" style="display: none;">
+                                <h4 class="tags-title">相关标签</h4>
+                                <div class="tag-list" id="tagList">
+                                    <!-- 标签将通过JavaScript动态生成 -->
+                                </div>
+                            </div>
+                            
+                            <!-- Share -->
+                            <div class="article-share">
+                                <h4 class="share-title">分享文章</h4>
+                                <div class="share-buttons">
+                                    <a href="#" class="share-btn weibo" id="shareWeibo">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M9.996 19.406c-3.631 0-6.581-2.312-6.581-5.162 0-2.85 2.95-5.162 6.581-5.162 3.632 0 6.582 2.312 6.582 5.162 0 2.85-2.95 5.162-6.582 5.162zm7.986-10.912c-.372-.116-.627-.174-.435-.627.419-.986.464-1.837.019-2.444-.836-1.14-3.12-.43-5.733 1.767 0 0-.822.696-.612.555 1.613-2.444 2.177-4.58 1.206-5.162-1.012-.607-3.701 1.39-6.004 4.465-1.627 2.174-2.29 4.116-1.726 5.581.56 1.455 2.177 2.338 4.63 2.338 3.701 0 6.767-2.175 7.253-4.581.162-.802-.19-1.337-.598-1.892zm-6.209 6.581c-1.453.232-3.072-.581-3.631-1.837-.581-1.278.162-2.685 1.615-3.072 1.475-.395 3.14.581 3.7 1.837.56 1.302-.232 2.733-1.684 3.072zm-1.453-3.863c-.395.116-.813-.116-.93-.535-.116-.418.116-.813.534-.93.418-.116.813.116.93.535.116.418-.116.813-.534.93z"/>
+                                        </svg>
+                                        微博
+                                    </a>
+                                    <a href="#" class="share-btn wechat" id="shareWechat">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M8.667 11.333c-.667 0-1.167-.5-1.167-1.167S8 9 8.667 9s1.166.5 1.166 1.166-.5 1.167-1.166 1.167zm6.666 0c-.666 0-1.166-.5-1.166-1.167S14.667 9 15.333 9 16.5 9.5 16.5 10.166s-.5 1.167-1.167 1.167zM12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm-1.5 15c-3.5 0-6.5-2.5-6.5-5.5S7 6 10.5 6s6.5 2.5 6.5 5.5-3 5.5-6.5 5.5z"/>
+                                        </svg>
+                                        微信
+                                    </a>
+                                    <a href="#" class="share-btn qq" id="shareQQ">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.5 13.5c-1 1-2.5 1.5-4.5 1.5s-3.5-.5-4.5-1.5c-.5-.5-.5-1.5 0-2s1.5-.5 2-.5h5c.5 0 1.5 0 2 .5s.5 1.5 0 2z"/>
+                                        </svg>
+                                        QQ
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <!-- Sidebar -->
+                    <aside class="article-sidebar">
+                        <!-- Related Articles -->
+                        <div class="sidebar-widget">
+                            <h3 class="widget-title">相关文章</h3>
+                            <div id="relatedArticles">
+                                <!-- 相关文章将通过JavaScript动态生成 -->
+                            </div>
+                        </div>
+                        
+                        <!-- Popular Articles -->
+                        <div class="sidebar-widget">
+                            <h3 class="widget-title">热门文章</h3>
+                            <div id="popularArticles">
+                                <!-- 热门文章将通过JavaScript动态生成 -->
+                            </div>
+                        </div>
+                        
+                        <!-- Latest Articles -->
+                        <div class="sidebar-widget">
+                            <h3 class="widget-title">最新文章</h3>
+                            <div id="latestArticles">
+                                <!-- 最新文章将通过JavaScript动态生成 -->
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Article Navigation -->
+        <section class="article-navigation">
+            <div class="container">
+                <div class="nav-buttons">
+                    <a href="#" class="nav-btn prev" id="prevArticle" style="display: none;">
+                        <div class="nav-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M15 18l-6-6 6-6"/>
+                            </svg>
+                        </div>
+                        <div class="nav-content">
+                            <div class="nav-label">上一篇</div>
+                            <div class="nav-title" id="prevTitle">上一篇文章标题</div>
+                        </div>
+                    </a>
+                    
+                    <a href="#" class="nav-btn next" id="nextArticle" style="display: none;">
+                        <div class="nav-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 18l6-6-6-6"/>
+                            </svg>
+                        </div>
+                        <div class="nav-content">
+                            <div class="nav-label">下一篇</div>
+                            <div class="nav-title" id="nextTitle">下一篇文章标题</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <img src="/assets/images/common/logo-white.png" alt="佛山彩途金属" style="height: 40px; margin-bottom: 1rem;">
+                    <p>佛山彩途金属有限公司专注于不锈钢材料的生产与销售，为客户提供高品质的装饰建材解决方案。</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="/about.html">关于我们</a></li>
+                        <li><a href="/products/">产品中心</a></li>
+                        <li><a href="/quality-control.html">质量控制</a></li>
+                        <li><a href="/contact.html">联系我们</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>产品系列</h4>
+                    <ul>
+                        <li><a href="/products/stainless-steel-coils.html">不锈钢卷板</a></li>
+                        <li><a href="/products/color-coated-sheets.html">彩色不锈钢板</a></li>
+                        <li><a href="/products/antibacterial-steel.html">抗菌不锈钢</a></li>
+                        <li><a href="/products/custom-products.html">定制产品</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>联系信息</h4>
+                    <p>地址：广东省佛山市顺德区陈村镇广隆工业十四路4号12A</p>
+                    <p>电话：<a href="tel:+8615918106567">+86 15918106567</a> 彭小姐</p>
+                    <p>电话：<a href="tel:+8613802686508">+86 13802686508</a> 戴先生</p>
+                    <p>邮箱：<a href="mailto:35291430@qq.com">35291430@qq.com</a></p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 佛山彩途金属有限公司 版权所有 | <a href="/privacy.html">隐私政策</a> | <a href="/terms.html">使用条款</a></p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Back to Top Button -->
+    <button class="back-to-top" aria-label="返回顶部">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 19V5M5 12l7-7 7 7"/>
+        </svg>
+    </button>
+    
+    <!-- Fixed Sidebar -->
+    <div class="fixed-sidebar">
+        <div class="sidebar-item sidebar-qr">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <rect x="7" y="7" width="3" height="3"/>
+                <rect x="14" y="7" width="3" height="3"/>
+                <rect x="7" y="14" width="3" height="3"/>
+                <rect x="14" y="14" width="3" height="3"/>
+            </svg>
+            <div class="qr-popup">
+                <img src="/assets/images/common/qrcode.png" alt="微信二维码">
+                <p style="font-size: 12px; text-align: center; margin-top: 5px;">扫码咨询</p>
+            </div>
+        </div>
+        <div class="sidebar-item" onclick="window.location.href='tel:+8615918106567'">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="/assets/js/language-switcher.js"></script>
+    <script src="/assets/js/main.js"></script>
+    <script src="/assets/js/lazy-load.js"></script>
+    <script src="/assets/js/news-data.js"></script>
+    
+    <!-- News Detail Script -->
+    <script>
+        /**
+         * 新闻详情页面交互逻辑
+         * 包括内容加载、相关文章、社交分享等功能
+         */
+        class NewsDetailPage {
+            constructor() {
+                this.currentArticleId = this.getArticleIdFromURL();
+                this.currentArticle = null;
+                
+                this.init();
+            }
+            
+            init() {
+                this.loadArticle();
+                this.bindShareEvents();
+            }
+            
+            getArticleIdFromURL() {
+                const urlParams = new URLSearchParams(window.location.search);
+                return urlParams.get('id') || 'news-001';
+            }
+            
+            loadArticle() {
+                this.currentArticle = NewsData.getNewsById(this.currentArticleId);
+                
+                if (!this.currentArticle) {
+                    this.showNotFound();
+                    return;
+                }
+                
+                // 增加浏览量
+                NewsData.increaseViews(this.currentArticleId);
+                
+                // 渲染文章内容
+                this.renderArticle();
+                
+                // 更新SEO信息
+                this.updateSEO();
+                
+                // 加载相关内容
+                this.loadRelatedContent();
+                
+                // 设置导航
+                this.setupNavigation();
+            }
+            
+            renderArticle() {
+                const article = this.currentArticle;
+                const categoryName = NewsData.categories[article.category].name;
+                
+                // 更新页面内容
+                document.getElementById('articleCategory').textContent = categoryName;
+                document.getElementById('articleCategory').className = `article-category ${article.category}`;
+                document.getElementById('articleTitle').textContent = article.title;
+                document.getElementById('articleDate').textContent = NewsData.formatDate(article.publishDate);
+                document.getElementById('articleAuthor').textContent = article.author;
+                document.getElementById('articleViews').textContent = article.views;
+                document.getElementById('articleImage').src = article.image;
+                document.getElementById('articleImage').alt = article.title;
+                document.getElementById('articleContent').innerHTML = article.content;
+                
+                // 更新面包屑
+                document.getElementById('breadcrumbCategory').textContent = categoryName;
+                
+                // 渲染标签
+                this.renderTags(article.tags);
+            }
+            
+            renderTags(tags) {
+                if (!tags || tags.length === 0) {
+                    document.getElementById('articleTags').style.display = 'none';
+                    return;
+                }
+                
+                document.getElementById('articleTags').style.display = 'block';
+                const tagList = document.getElementById('tagList');
+                
+                tagList.innerHTML = tags.map(tag => 
+                    `<a href="/news.html?search=${encodeURIComponent(tag)}" class="tag-item">${tag}</a>`
+                ).join('');
+            }
+            
+            updateSEO() {
+                const article = this.currentArticle;
+                const categoryName = NewsData.categories[article.category].name;
+                
+                // 更新页面标题和描述
+                document.getElementById('pageTitle').textContent = `${article.title} - 佛山彩途金属有限公司`;
+                document.getElementById('pageDescription').content = article.excerpt;
+                document.getElementById('pageKeywords').content = `${article.tags.join(',')},彩途金属,${categoryName}`;
+                
+                // 更新Open Graph
+                document.getElementById('ogUrl').content = `https://www.caitumetal.com/news-detail.html?id=${article.id}`;
+                document.getElementById('ogTitle').content = article.title;
+                document.getElementById('ogDescription').content = article.excerpt;
+                document.getElementById('ogImage').content = article.image;
+                
+                // 更新文章结构化数据
+                document.getElementById('articlePublished').content = article.publishDate;
+                document.getElementById('articleAuthor').content = article.author;
+                document.getElementById('articleSection').content = categoryName;
+                
+                // 更新canonical链接
+                document.getElementById('canonical').href = `https://www.caitumetal.com/news-detail.html?id=${article.id}`;
+                
+                // 更新页面标题
+                document.title = `${article.title} - 佛山彩途金属有限公司`;
+            }
+            
+            loadRelatedContent() {
+                this.loadRelatedArticles();
+                this.loadPopularArticles();
+                this.loadLatestArticles();
+            }
+            
+            loadRelatedArticles() {
+                const relatedArticles = NewsData.getRelatedNews(this.currentArticleId, 3);
+                const container = document.getElementById('relatedArticles');
+                
+                if (relatedArticles.length === 0) {
+                    container.innerHTML = '<p style="color: var(--text-light); font-size: 14px;">暂无相关文章</p>';
+                    return;
+                }
+                
+                container.innerHTML = relatedArticles.map(article => 
+                    `<div class="related-item">
+                        <a href="/news-detail.html?id=${article.id}" class="related-link">
+                            <img src="${article.image}" alt="${article.title}" class="related-image" 
+                                 onerror="this.src='/assets/images/news/default-news.jpg'">
+                            <div class="related-content">
+                                <h4 class="related-title">${article.title}</h4>
+                                <div class="related-date">${NewsData.formatDate(article.publishDate)}</div>
+                            </div>
+                        </a>
+                    </div>`
+                ).join('');
+            }
+            
+            loadPopularArticles() {
+                const popularArticles = NewsData.getPopularNews(5);
+                const container = document.getElementById('popularArticles');
+                
+                container.innerHTML = popularArticles.map((article, index) => 
+                    `<div class="popular-item">
+                        <a href="/news-detail.html?id=${article.id}" class="popular-link">
+                            <div class="popular-rank">${index + 1}</div>
+                            <div class="popular-title">${article.title}</div>
+                        </a>
+                    </div>`
+                ).join('');
+            }
+            
+            loadLatestArticles() {
+                const latestArticles = NewsData.getLatestNews(5)
+                    .filter(article => article.id !== this.currentArticleId); // 排除当前文章
+                const container = document.getElementById('latestArticles');
+                
+                container.innerHTML = latestArticles.slice(0, 4).map(article => 
+                    `<div class="related-item">
+                        <a href="/news-detail.html?id=${article.id}" class="related-link">
+                            <img src="${article.image}" alt="${article.title}" class="related-image" 
+                                 onerror="this.src='/assets/images/news/default-news.jpg'">
+                            <div class="related-content">
+                                <h4 class="related-title">${article.title}</h4>
+                                <div class="related-date">${NewsData.formatDate(article.publishDate)}</div>
+                            </div>
+                        </a>
+                    </div>`
+                ).join('');
+            }
+            
+            setupNavigation() {
+                const allNews = NewsData.getAllNews();
+                const currentIndex = allNews.findIndex(article => article.id === this.currentArticleId);
+                
+                // 上一篇
+                if (currentIndex > 0) {
+                    const prevArticle = allNews[currentIndex - 1];
+                    const prevBtn = document.getElementById('prevArticle');
+                    prevBtn.href = `/news-detail.html?id=${prevArticle.id}`;
+                    prevBtn.style.display = 'flex';
+                    document.getElementById('prevTitle').textContent = prevArticle.title;
+                }
+                
+                // 下一篇
+                if (currentIndex < allNews.length - 1) {
+                    const nextArticle = allNews[currentIndex + 1];
+                    const nextBtn = document.getElementById('nextArticle');
+                    nextBtn.href = `/news-detail.html?id=${nextArticle.id}`;
+                    nextBtn.style.display = 'flex';
+                    document.getElementById('nextTitle').textContent = nextArticle.title;
+                }
+            }
+            
+            bindShareEvents() {
+                // 微博分享
+                document.getElementById('shareWeibo').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.shareToWeibo();
+                });
+                
+                // 微信分享（显示二维码）
+                document.getElementById('shareWechat').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.shareToWechat();
+                });
+                
+                // QQ分享
+                document.getElementById('shareQQ').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.shareToQQ();
+                });
+            }
+            
+            shareToWeibo() {
+                const article = this.currentArticle;
+                const url = encodeURIComponent(window.location.href);
+                const title = encodeURIComponent(article.title);
+                const pic = encodeURIComponent(article.image);
+                
+                const weiboUrl = `https://service.weibo.com/share/share.php?url=${url}&title=${title}&pic=${pic}`;
+                window.open(weiboUrl, '_blank', 'width=600,height=400');
+            }
+            
+            shareToWechat() {
+                // 微信分享通常需要生成二维码
+                alert('微信分享：请复制当前页面链接到微信分享\\n\\n' + window.location.href);
+            }
+            
+            shareToQQ() {
+                const article = this.currentArticle;
+                const url = encodeURIComponent(window.location.href);
+                const title = encodeURIComponent(article.title);
+                const desc = encodeURIComponent(article.excerpt);
+                const pics = encodeURIComponent(article.image);
+                
+                const qqUrl = `https://connect.qq.com/widget/shareqq/index.html?url=${url}&title=${title}&desc=${desc}&pics=${pics}`;
+                window.open(qqUrl, '_blank', 'width=600,height=400');
+            }
+            
+            showNotFound() {
+                document.getElementById('articleTitle').textContent = '文章未找到';
+                document.getElementById('articleContent').innerHTML = 
+                    '<p style="text-align: center; color: var(--text-secondary); padding: 40px;">抱歉，您访问的文章不存在或已被删除。</p>' +
+                    '<p style="text-align: center;"><a href="/news.html" class="btn btn-primary">返回新闻中心</a></p>';
+                
+                // 隐藏其他元素
+                document.getElementById('articleImage').style.display = 'none';
+                document.getElementById('articleTags').style.display = 'none';
+                document.querySelector('.article-share').style.display = 'none';
+                document.querySelector('.article-sidebar').style.display = 'none';
+                document.querySelector('.article-navigation').style.display = 'none';
+            }
+        }
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            new NewsDetailPage();
+        });
+    </script>
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json" id="articleStructuredData">
+    {
+        "@context": "https://schema.org",
+        "@type": "NewsArticle",
+        "headline": "",
+        "description": "",
+        "image": "",
+        "datePublished": "",
+        "dateModified": "",
+        "author": {
+            "@type": "Organization",
+            "name": "佛山彩途金属有限公司"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "佛山彩途金属有限公司",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://www.caitumetal.com/assets/images/common/logo-color.png"
+            }
+        }
+    }
+    </script>
+</body>
+</html>

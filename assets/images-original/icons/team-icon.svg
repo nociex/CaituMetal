@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60">
+  <g fill="#013D8D">
+    <!-- Center person -->
+    <circle cx="30" cy="18" r="6"/>
+    <path d="M30 26 C20 26, 16 32, 16 40 L44 40 C44 32, 40 26, 30 26 Z"/>
+    <!-- Left person -->
+    <circle cx="18" cy="22" r="5" opacity="0.8"/>
+    <path d="M18 29 C10 29, 7 34, 7 40 L16 40 C16 35, 16 31, 18 29 Z" opacity="0.8"/>
+    <!-- Right person -->
+    <circle cx="42" cy="22" r="5" opacity="0.8"/>
+    <path d="M42 29 C50 29, 53 34, 53 40 L44 40 C44 35, 44 31, 42 29 Z" opacity="0.8"/>
+  </g>
+</svg>

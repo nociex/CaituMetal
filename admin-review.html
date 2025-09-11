@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>投稿审核管理 - 彩途金属后台</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        /* 管理后台专用样式 */
+        .admin-header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+        
+        .admin-header h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+        
+        .admin-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .filters {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .filters .form-row {
+            display: flex;
+            gap: 15px;
+            align-items: end;
+        }
+        
+        .filters .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        
+        .articles-grid {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .article-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .article-card:hover {
+            transform: translateY(-2px);
+        }
+        
+        .article-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .article-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .article-meta {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-approved {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-rejected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .status-published {
+            background: #cce7ff;
+            color: #004085;
+        }
+        
+        .article-content {
+            padding: 20px;
+        }
+        
+        .article-content .description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .article-keywords {
+            margin-bottom: 15px;
+        }
+        
+        .keyword-tag {
+            display: inline-block;
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 4px 8px;
+            margin: 2px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+        
+        .article-actions {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            display: flex;
+            gap: 10px;
+            justify-content: space-between;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+        
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        /* 详情模态框 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+        
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .modal-footer {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+        
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: #000;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .filters .form-row {
+                flex-direction: column;
+            }
+            
+            .article-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            
+            .article-actions {
+                flex-direction: column;
+            }
+            
+            .btn-group {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 管理员头部 -->
+    <header class="admin-header">
+        <div class="admin-container">
+            <h1><i class="fas fa-tasks"></i> 投稿审核管理</h1>
+            <p>管理和审核用户提交的文章投稿</p>
+        </div>
+    </header>
+
+    <div class="admin-container">
+        <!-- 过滤器 -->
+        <div class="filters">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="statusFilter">审批状态</label>
+                    <select id="statusFilter">
+                        <option value="">全部状态</option>
+                        <option value="待审批">待审批</option>
+                        <option value="已批准">已批准</option>
+                        <option value="已拒绝">已拒绝</option>
+                        <option value="已发布">已发布</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="categoryFilter">文章分类</label>
+                    <select id="categoryFilter">
+                        <option value="">全部分类</option>
+                        <option value="公司动态">公司动态</option>
+                        <option value="行业资讯">行业资讯</option>
+                        <option value="技术分享">技术分享</option>
+                        <option value="产品新闻">产品新闻</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="searchInput">搜索</label>
+                    <input type="text" id="searchInput" placeholder="搜索标题或作者...">
+                </div>
+                <div class="form-group">
+                    <button class="btn btn-primary" onclick="loadArticles()">
+                        <i class="fas fa-search"></i> 筛选
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 错误提示 -->
+        <div id="errorMessage" class="error" style="display: none;"></div>
+
+        <!-- 文章列表 -->
+        <div id="articlesContainer" class="loading">
+            <i class="fas fa-spinner fa-spin"></i> 加载中...
+        </div>
+    </div>
+
+    <!-- 详情模态框 -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">文章详情</h3>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- 文章详情内容 -->
+            </div>
+            <div class="modal-footer" id="modalFooter">
+                <!-- 操作按钮 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 脚本 -->
+    <script>
+        // 全局变量
+        let allArticles = [];
+        let currentArticle = null;
+
+        // 页面加载时初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 检查管理员权限（简单的密码验证）
+            if (!checkAdminAuth()) {
+                return;
+            }
+            
+            loadArticles();
+        });
+
+        // 简单的管理员验证
+        function checkAdminAuth() {
+            const saved = sessionStorage.getItem('adminAuth');
+            if (saved === 'authorized') {
+                return true;
+            }
+            
+            const password = prompt('请输入管理员密码：');
+            if (password === 'caitu2024admin') {
+                sessionStorage.setItem('adminAuth', 'authorized');
+                return true;
+            } else {
+                alert('密码错误！');
+                window.location.href = '/index.html';
+                return false;
+            }
+        }
+
+        // 加载文章列表
+        async function loadArticles() {
+            const container = document.getElementById('articlesContainer');
+            const errorDiv = document.getElementById('errorMessage');
+            
+            container.innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin"></i> 加载中...</div>';
+            errorDiv.style.display = 'none';
+            
+            try {
+                // 这里应该调用Airtable API
+                // 现在先使用模拟数据
+                const articles = await fetchArticlesFromAirtable();
+                allArticles = articles;
+                displayArticles(articles);
+            } catch (error) {
+                console.error('加载失败:', error);
+                errorDiv.textContent = '加载文章失败：' + error.message;
+                errorDiv.style.display = 'block';
+                container.innerHTML = '';
+            }
+        }
+
+        // 从Airtable获取文章（模拟）
+        async function fetchArticlesFromAirtable() {
+            // 模拟API延迟
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            
+            // 模拟数据
+            return [
+                {
+                    id: 'rec1234567890',
+                    fields: {
+                        '文章标题': '不锈钢表面处理新技术探讨',
+                        '文章分类': '技术分享',
+                        '作者姓名': '张工程师',
+                        '作者邮箱': 'zhang@example.com',
+                        '审批状态': '待审批',
+                        'SEO描述': '本文介绍了最新的不锈钢表面处理技术，包括激光纹理化、等离子处理等先进工艺。',
+                        '关键词': ['不锈钢', '表面处理', '激光', '技术'],
+                        '投稿时间': '2024-09-11T03:22:00.000Z'
+                    }
+                },
+                {
+                    id: 'rec2345678901',
+                    fields: {
+                        '文章标题': '彩途金属2024年度质量管理升级',
+                        '文章分类': '公司动态',
+                        '作者姓名': '李经理',
+                        '作者邮箱': 'li@caitumetal.com',
+                        '审批状态': '已批准',
+                        'SEO描述': '彩途金属在2024年全面升级质量管理体系，引入智能化检测设备。',
+                        '关键词': ['质量管理', '升级', '智能化'],
+                        '投稿时间': '2024-09-10T08:15:00.000Z'
+                    }
+                }
+            ];
+        }
+
+        // 显示文章列表
+        function displayArticles(articles) {
+            const container = document.getElementById('articlesContainer');
+            
+            if (articles.length === 0) {
+                container.innerHTML = '<div class="loading">暂无投稿记录</div>';
+                return;
+            }
+            
+            const html = articles.map(article => {
+                const fields = article.fields;
+                const status = fields['审批状态'] || '待审批';
+                const keywords = fields['关键词'] || [];
+                const submitTime = new Date(fields['投稿时间']).toLocaleString('zh-CN');
+                
+                return `
+                    <div class="article-card">
+                        <div class="article-header">
+                            <div class="article-title">${fields['文章标题']}</div>
+                            <div class="article-meta">
+                                <span class="status-badge status-${getStatusClass(status)}">${status}</span>
+                                <span><i class="fas fa-folder"></i> ${fields['文章分类']}</span>
+                                <span><i class="fas fa-user"></i> ${fields['作者姓名']}</span>
+                                <span><i class="fas fa-clock"></i> ${submitTime}</span>
+                            </div>
+                        </div>
+                        <div class="article-content">
+                            <div class="description">${fields['SEO描述'] || '暂无描述'}</div>
+                            <div class="article-keywords">
+                                ${keywords.map(keyword => `<span class="keyword-tag">${keyword}</span>`).join('')}
+                            </div>
+                        </div>
+                        <div class="article-actions">
+                            <div class="btn-group">
+                                <button class="btn btn-primary" onclick="viewDetails('${article.id}')">
+                                    <i class="fas fa-eye"></i> 查看详情
+                                </button>
+                                ${status === '待审批' ? `
+                                    <button class="btn btn-success" onclick="approveArticle('${article.id}')">
+                                        <i class="fas fa-check"></i> 批准
+                                    </button>
+                                    <button class="btn btn-danger" onclick="rejectArticle('${article.id}')">
+                                        <i class="fas fa-times"></i> 拒绝
+                                    </button>
+                                ` : ''}
+                                ${status === '已批准' ? `
+                                    <button class="btn btn-primary" onclick="publishArticle('${article.id}')">
+                                        <i class="fas fa-globe"></i> 发布
+                                    </button>
+                                ` : ''}
+                            </div>
+                            <div>
+                                <a href="mailto:${fields['作者邮箱']}" class="btn btn-secondary">
+                                    <i class="fas fa-envelope"></i> 联系作者
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            container.innerHTML = `<div class="articles-grid">${html}</div>`;
+        }
+
+        // 获取状态样式类
+        function getStatusClass(status) {
+            switch (status) {
+                case '待审批': return 'pending';
+                case '已批准': return 'approved';
+                case '已拒绝': return 'rejected';
+                case '已发布': return 'published';
+                default: return 'pending';
+            }
+        }
+
+        // 查看详情
+        function viewDetails(articleId) {
+            const article = allArticles.find(a => a.id === articleId);
+            if (!article) return;
+            
+            currentArticle = article;
+            const fields = article.fields;
+            
+            document.getElementById('modalTitle').textContent = fields['文章标题'];
+            document.getElementById('modalBody').innerHTML = `
+                <div style="margin-bottom: 20px;">
+                    <h4>基本信息</h4>
+                    <p><strong>分类：</strong>${fields['文章分类']}</p>
+                    <p><strong>作者：</strong>${fields['作者姓名']} (${fields['作者邮箱']})</p>
+                    <p><strong>投稿时间：</strong>${new Date(fields['投稿时间']).toLocaleString('zh-CN')}</p>
+                    <p><strong>状态：</strong><span class="status-badge status-${getStatusClass(fields['审批状态'])}">${fields['审批状态']}</span></p>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <h4>文章内容</h4>
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; max-height: 300px; overflow-y: auto;">
+                        ${fields['文章内容'] || '暂无内容'}
+                    </div>
+                </div>
+                <div>
+                    <h4>SEO信息</h4>
+                    <p><strong>描述：</strong>${fields['SEO描述'] || '无'}</p>
+                    <p><strong>关键词：</strong>${(fields['关键词'] || []).join(', ') || '无'}</p>
+                    <p><strong>缩略图：</strong>${fields['缩略图URL'] || '无'}</p>
+                </div>
+            `;
+            
+            const status = fields['审批状态'];
+            let footerButtons = '<button class="btn btn-secondary" onclick="closeModal()">关闭</button>';
+            
+            if (status === '待审批') {
+                footerButtons = `
+                    <button class="btn btn-danger" onclick="rejectArticle('${articleId}')">拒绝</button>
+                    <button class="btn btn-success" onclick="approveArticle('${articleId}')">批准</button>
+                    <button class="btn btn-secondary" onclick="closeModal()">关闭</button>
+                `;
+            } else if (status === '已批准') {
+                footerButtons = `
+                    <button class="btn btn-primary" onclick="publishArticle('${articleId}')">发布到网站</button>
+                    <button class="btn btn-secondary" onclick="closeModal()">关闭</button>
+                `;
+            }
+            
+            document.getElementById('modalFooter').innerHTML = footerButtons;
+            document.getElementById('detailModal').style.display = 'block';
+        }
+
+        // 关闭模态框
+        function closeModal() {
+            document.getElementById('detailModal').style.display = 'none';
+        }
+
+        // 批准文章
+        async function approveArticle(articleId) {
+            if (!confirm('确认批准此文章？')) return;
+            
+            try {
+                await updateArticleStatus(articleId, '已批准');
+                alert('文章已批准！');
+                await loadArticles();
+                closeModal();
+            } catch (error) {
+                alert('操作失败：' + error.message);
+            }
+        }
+
+        // 拒绝文章
+        async function rejectArticle(articleId) {
+            const reason = prompt('请输入拒绝原因：');
+            if (!reason) return;
+            
+            try {
+                await updateArticleStatus(articleId, '已拒绝', reason);
+                alert('文章已拒绝！');
+                await loadArticles();
+                closeModal();
+            } catch (error) {
+                alert('操作失败：' + error.message);
+            }
+        }
+
+        // 发布文章
+        async function publishArticle(articleId) {
+            if (!confirm('确认发布此文章到网站？')) return;
+            
+            try {
+                // 这里会触发GitHub Actions
+                await triggerPublish(articleId);
+                await updateArticleStatus(articleId, '已发布');
+                alert('文章发布流程已启动！');
+                await loadArticles();
+                closeModal();
+            } catch (error) {
+                alert('发布失败：' + error.message);
+            }
+        }
+
+        // 更新文章状态
+        async function updateArticleStatus(articleId, status, notes = '') {
+            // 模拟API调用
+            console.log('更新状态:', { articleId, status, notes });
+            return new Promise(resolve => setTimeout(resolve, 500));
+        }
+
+        // 触发发布
+        async function triggerPublish(articleId) {
+            // 这里会调用GitHub API或Webhooks
+            console.log('触发发布:', articleId);
+            return new Promise(resolve => setTimeout(resolve, 1000));
+        }
+
+        // 点击模态框外部关闭
+        window.onclick = function(event) {
+            const modal = document.getElementById('detailModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // 筛选功能
+        document.getElementById('statusFilter').addEventListener('change', filterArticles);
+        document.getElementById('categoryFilter').addEventListener('change', filterArticles);
+        document.getElementById('searchInput').addEventListener('input', filterArticles);
+
+        function filterArticles() {
+            const statusFilter = document.getElementById('statusFilter').value;
+            const categoryFilter = document.getElementById('categoryFilter').value;
+            const searchText = document.getElementById('searchInput').value.toLowerCase();
+            
+            let filtered = allArticles.filter(article => {
+                const fields = article.fields;
+                
+                if (statusFilter && fields['审批状态'] !== statusFilter) return false;
+                if (categoryFilter && fields['文章分类'] !== categoryFilter) return false;
+                if (searchText) {
+                    const title = fields['文章标题'].toLowerCase();
+                    const author = fields['作者姓名'].toLowerCase();
+                    if (!title.includes(searchText) && !author.includes(searchText)) return false;
+                }
+                
+                return true;
+            });
+            
+            displayArticles(filtered);
+        }
+    </script>
+</body>
+</html>

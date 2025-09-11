@@ -1,0 +1,46 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://www.caitumetal.com/sitemap.xml
+
+# Allow all pages and assets
+Allow: /
+Allow: /en/
+Allow: /assets/
+Allow: /about.html
+Allow: /en/about.html
+Allow: /products/
+Allow: /en/products/
+Allow: /quality-control.html
+Allow: /en/quality-control.html
+Allow: /contact.html
+Allow: /en/contact.html
+
+# Disallow common unnecessary files
+Disallow: /assets/js/
+Disallow: /.git/
+Disallow: /.vscode/
+Disallow: /node_modules/
+Disallow: /*.log
+Disallow: /*.tmp
+Disallow: /*.backup
+
+# Crawl-delay (optional)
+# Crawl-delay: 1
+
+# Additional directives for major search engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /

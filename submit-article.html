@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    
+    <!-- SEO Meta Tags -->
+    <title>文章投稿 - 佛山彩途金属有限公司</title>
+    <meta name="description" content="欢迎向彩途金属投稿分享您的行业见解、技术文章或产品心得。我们期待您的宝贵内容贡献。">
+    <meta name="keywords" content="文章投稿,内容投稿,行业分享,技术文章,彩途金属,不锈钢行业">
+    <meta name="author" content="佛山彩途金属有限公司">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.caitumetal.com/submit-article.html">
+    <meta property="og:title" content="文章投稿 - 佛山彩途金属有限公司">
+    <meta property="og:description" content="分享您的行业见解，投稿至彩途金属官网">
+    <meta property="og:image" content="https://www.caitumetal.com/assets/images/og-submit.jpg">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://www.caitumetal.com/submit-article.html">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/assets/images/common/favicon.png">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+    <link rel="stylesheet" href="/assets/css/print.css" media="print">
+    
+    <!-- Quill富文本编辑器 -->
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+    
+    <!-- 投稿页面专用样式 -->
+    <style>
+        /* 投稿页面专用样式 */
+        .submit-hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+        
+        .submit-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .submit-hero p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+        }
+        
+        .submit-container {
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+        
+        .submit-form {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            border: 1px solid #f0f0f0;
+        }
+        
+        .form-group {
+            margin-bottom: 30px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+        }
+        
+        .required::after {
+            content: " *";
+            color: #e74c3c;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.15);
+        }
+        
+        /* 富文本编辑器样式 */
+        .editor-container {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .editor-container:focus-within {
+            border-color: var(--primary-color);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.15);
+        }
+        
+        #editor {
+            min-height: 300px;
+            background: white;
+        }
+        
+        .ql-toolbar {
+            border-bottom: 1px solid #e0e0e0;
+            padding: 15px;
+        }
+        
+        .ql-container {
+            border: none;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        /* 关键词标签输入 */
+        .keywords-container {
+            background: #fafafa;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 15px;
+            min-height: 60px;
+        }
+        
+        .keywords-container:focus-within {
+            border-color: var(--primary-color);
+            background: white;
+        }
+        
+        .keyword-tag {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 6px 12px;
+            margin: 4px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            position: relative;
+        }
+        
+        .keyword-tag .remove-tag {
+            margin-left: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .keyword-input {
+            border: none;
+            outline: none;
+            background: transparent;
+            padding: 8px;
+            font-size: 1rem;
+            min-width: 120px;
+        }
+        
+        /* 提交按钮 */
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(52, 152, 219, 0.3);
+        }
+        
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        /* 加载状态 */
+        .loading {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: loading 1.5s infinite;
+        }
+        
+        @keyframes loading {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        /* 成功/错误消息 */
+        .message {
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            text-align: center;
+        }
+        
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        /* 投稿指南 */
+        .submit-guide {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 40px;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .submit-guide h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .submit-guide ul {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+        
+        .submit-guide li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .submit-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .submit-hero p {
+                font-size: 1rem;
+            }
+            
+            .submit-form {
+                padding: 25px;
+                margin: 20px;
+            }
+            
+            .submit-container {
+                margin: 40px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/index.html">
+                <img src="/assets/images/common/logo.png" alt="彩途金属" height="40">
+            </a>
+            
+            <button class="navbar-toggler" type="button">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="navbar-nav">
+                <a class="nav-link" href="/index.html">首页</a>
+                <a class="nav-link" href="/about.html">关于我们</a>
+                <a class="nav-link" href="/products.html">产品中心</a>
+                <a class="nav-link" href="/factory.html">工厂实景</a>
+                <a class="nav-link" href="/news.html">新闻中心</a>
+                <a class="nav-link" href="/contact.html">联系我们</a>
+                <a class="nav-link active" href="/submit-article.html">文章投稿</a>
+            </div>
+            
+            <!-- Language Switcher -->
+            <div class="language-switcher">
+                <button id="langToggle" class="btn btn-outline-light btn-sm">
+                    <i class="fas fa-globe"></i> 中文
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="submit-hero">
+        <div class="container">
+            <h1>文章投稿</h1>
+            <p>分享您的行业见解，与更多同行交流学习</p>
+        </div>
+    </section>
+
+    <!-- Submit Form Section -->
+    <section class="submit-container">
+        <!-- 投稿指南 -->
+        <div class="submit-guide">
+            <h3><i class="fas fa-lightbulb"></i> 投稿指南</h3>
+            <ul>
+                <li><strong>内容要求：</strong>原创内容，与不锈钢行业、金属加工、技术创新等相关</li>
+                <li><strong>字数限制：</strong>建议300-2000字，内容充实有料</li>
+                <li><strong>图片要求：</strong>如有配图，请确保清晰度良好，版权合规</li>
+                <li><strong>审核周期：</strong>我们会在3个工作日内完成审核并给予反馈</li>
+                <li><strong>发布权益：</strong>文章发布后会注明作者信息，增加行业影响力</li>
+            </ul>
+        </div>
+
+        <!-- 投稿表单 -->
+        <form class="submit-form" id="submitForm">
+            <div id="messageContainer"></div>
+            
+            <div class="form-group">
+                <label for="title" class="required">文章标题</label>
+                <input type="text" id="title" name="title" required placeholder="请输入文章标题（5-50字）">
+            </div>
+            
+            <div class="form-group">
+                <label for="category" class="required">文章分类</label>
+                <select id="category" name="category" required>
+                    <option value="">请选择文章分类</option>
+                    <option value="公司动态">公司动态</option>
+                    <option value="行业资讯">行业资讯</option>
+                    <option value="技术分享">技术分享</option>
+                    <option value="产品新闻">产品新闻</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="content" class="required">文章内容</label>
+                <div class="editor-container">
+                    <div id="editor"></div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="description">文章摘要</label>
+                <textarea id="description" name="description" rows="3" placeholder="请简要描述文章内容，用于SEO和文章预览（建议100-200字）"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="keywords">关键词</label>
+                <div class="keywords-container" id="keywordsContainer">
+                    <input type="text" class="keyword-input" id="keywordInput" placeholder="输入关键词后按回车添加">
+                </div>
+                <small style="color: #666; margin-top: 5px; display: block;">建议添加3-8个相关关键词，有助于提高文章搜索排名</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="thumbnailUrl">缩略图链接</label>
+                <input type="url" id="thumbnailUrl" name="thumbnailUrl" placeholder="https://example.com/image.jpg（可选）">
+                <small style="color: #666; margin-top: 5px; display: block;">建议尺寸：800x450像素，支持jpg、png格式</small>
+            </div>
+            
+            <hr style="margin: 40px 0; border: none; border-top: 1px solid #eee;">
+            
+            <h4 style="margin-bottom: 25px; color: var(--primary-color);">作者信息</h4>
+            
+            <div class="form-group">
+                <label for="authorName" class="required">作者姓名</label>
+                <input type="text" id="authorName" name="authorName" required placeholder="请输入您的真实姓名">
+            </div>
+            
+            <div class="form-group">
+                <label for="authorEmail" class="required">邮箱地址</label>
+                <input type="email" id="authorEmail" name="authorEmail" required placeholder="name@example.com（用于接收审核结果）">
+            </div>
+            
+            <div class="form-group">
+                <label for="authorPhone">联系电话</label>
+                <input type="tel" id="authorPhone" name="authorPhone" placeholder="138-0000-0000（可选）">
+            </div>
+            
+            <div class="form-group">
+                <label for="notes">备注说明</label>
+                <textarea id="notes" name="notes" rows="3" placeholder="如有特殊说明或要求，请在此处备注（可选）"></textarea>
+            </div>
+            
+            <button type="submit" class="submit-btn" id="submitBtn">
+                <i class="fas fa-paper-plane"></i> 提交投稿
+            </button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>佛山彩途金属有限公司</h5>
+                    <p>专业的不锈钢材料供应商和解决方案提供商</p>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> 广东省佛山市顺德区</p>
+                        <p><i class="fas fa-phone"></i> +86 757-0000-0000</p>
+                        <p><i class="fas fa-envelope"></i> info@caitumetal.com</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h5>快速链接</h5>
+                    <div class="footer-links">
+                        <a href="/index.html">首页</a>
+                        <a href="/about.html">关于我们</a>
+                        <a href="/products.html">产品中心</a>
+                        <a href="/news.html">新闻中心</a>
+                        <a href="/contact.html">联系我们</a>
+                        <a href="/submit-article.html">文章投稿</a>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p>&copy; 2024 佛山彩途金属有限公司. 保留所有权利.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+    <script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
+    <script src="/assets/js/language-switcher.js"></script>
+    <script src="/assets/js/main.js"></script>
+    
+    <!-- 投稿表单脚本 -->
+    <script>
+        // 初始化富文本编辑器
+        const quill = new Quill('#editor', {
+            theme: 'snow',
+            placeholder: '请输入文章内容...',
+            modules: {
+                toolbar: [
+                    [{ 'header': [1, 2, 3, false] }],
+                    ['bold', 'italic', 'underline', 'strike'],
+                    [{ 'color': [] }, { 'background': [] }],
+                    [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                    [{ 'align': [] }],
+                    ['link', 'image'],
+                    ['clean']
+                ]
+            }
+        });
+
+        // 关键词管理
+        let keywords = [];
+        const keywordsContainer = document.getElementById('keywordsContainer');
+        const keywordInput = document.getElementById('keywordInput');
+
+        function addKeyword(keyword) {
+            keyword = keyword.trim();
+            if (keyword && !keywords.includes(keyword) && keywords.length < 10) {
+                keywords.push(keyword);
+                renderKeywords();
+            }
+        }
+
+        function removeKeyword(keyword) {
+            keywords = keywords.filter(k => k !== keyword);
+            renderKeywords();
+        }
+
+        function renderKeywords() {
+            const tags = keywords.map(keyword => 
+                `<span class="keyword-tag">
+                    ${keyword}
+                    <span class="remove-tag" onclick="removeKeyword('${keyword}')">&times;</span>
+                </span>`
+            ).join('');
+            
+            keywordsContainer.innerHTML = tags + '<input type="text" class="keyword-input" id="keywordInput" placeholder="输入关键词后按回车添加">';
+            
+            // 重新绑定事件
+            const newInput = document.getElementById('keywordInput');
+            newInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    addKeyword(this.value);
+                    this.value = '';
+                }
+            });
+        }
+
+        // 初始化关键词输入事件
+        keywordInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                addKeyword(this.value);
+                this.value = '';
+            }
+        });
+
+        // 表单提交处理
+        document.getElementById('submitForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const messageContainer = document.getElementById('messageContainer');
+            
+            // 获取富文本内容
+            const content = quill.root.innerHTML;
+            const textContent = quill.getText().trim();
+            
+            // 验证必填字段
+            if (!document.getElementById('title').value.trim()) {
+                showMessage('请填写文章标题', 'error');
+                return;
+            }
+            
+            if (!document.getElementById('category').value) {
+                showMessage('请选择文章分类', 'error');
+                return;
+            }
+            
+            if (!textContent || textContent.length < 50) {
+                showMessage('文章内容至少需要50个字符', 'error');
+                return;
+            }
+            
+            if (!document.getElementById('authorName').value.trim()) {
+                showMessage('请填写作者姓名', 'error');
+                return;
+            }
+            
+            if (!document.getElementById('authorEmail').value.trim()) {
+                showMessage('请填写邮箱地址', 'error');
+                return;
+            }
+
+            // 准备提交数据
+            const formData = {
+                title: document.getElementById('title').value.trim(),
+                category: document.getElementById('category').value,
+                content: content,
+                description: document.getElementById('description').value.trim(),
+                keywords: keywords.join(', '),
+                thumbnailUrl: document.getElementById('thumbnailUrl').value.trim(),
+                authorName: document.getElementById('authorName').value.trim(),
+                authorEmail: document.getElementById('authorEmail').value.trim(),
+                authorPhone: document.getElementById('authorPhone').value.trim(),
+                notes: document.getElementById('notes').value.trim(),
+                status: '待审批',
+                submitTime: new Date().toISOString()
+            };
+
+            // 显示加载状态
+            submitBtn.disabled = true;
+            submitBtn.classList.add('loading');
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 提交中...';
+
+            try {
+                // 这里之后会连接到Airtable API
+                // 现在先模拟提交过程
+                await simulateSubmission(formData);
+                
+                showMessage('投稿提交成功！我们会在3个工作日内完成审核并通过邮件通知您。', 'success');
+                
+                // 重置表单
+                document.getElementById('submitForm').reset();
+                quill.setContents([]);
+                keywords = [];
+                renderKeywords();
+                
+            } catch (error) {
+                console.error('提交失败:', error);
+                showMessage('提交失败，请稍后重试或联系客服。', 'error');
+            } finally {
+                // 恢复按钮状态
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('loading');
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> 提交投稿';
+            }
+        });
+
+        // 显示消息
+        function showMessage(message, type) {
+            const messageContainer = document.getElementById('messageContainer');
+            messageContainer.innerHTML = `<div class="message ${type}">${message}</div>`;
+            
+            // 滚动到消息位置
+            messageContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            // 5秒后自动清除成功消息
+            if (type === 'success') {
+                setTimeout(() => {
+                    messageContainer.innerHTML = '';
+                }, 5000);
+            }
+        }
+
+        // 模拟提交（之后替换为真实API调用）
+        async function simulateSubmission(data) {
+            return new Promise((resolve, reject) => {
+                setTimeout(() => {
+                    // 模拟90%成功率
+                    if (Math.random() > 0.1) {
+                        console.log('投稿数据:', data);
+                        resolve({ success: true, id: 'rec' + Date.now() });
+                    } else {
+                        reject(new Error('网络错误'));
+                    }
+                }, 2000);
+            });
+        }
+
+        // 字符计数器（可选功能）
+        function setupCharCounter() {
+            const titleInput = document.getElementById('title');
+            const descInput = document.getElementById('description');
+            
+            titleInput.addEventListener('input', function() {
+                const count = this.value.length;
+                if (count > 50) {
+                    this.style.borderColor = '#e74c3c';
+                } else {
+                    this.style.borderColor = '#e0e0e0';
+                }
+            });
+        }
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            setupCharCounter();
+            renderKeywords();
+        });
+    </script>
+</body>
+</html>

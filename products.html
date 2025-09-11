@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    
+    <title>产品中心 - 佛山彩途金属有限公司 | 不锈钢板材全系列</title>
+    <meta name="description" content="佛山彩途金属提供200系、300系、400系不锈钢板材，包括镜面板、拉丝板、喷砂板、压花板等全系列产品。">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+    <link rel="stylesheet" href="/assets/css/animations.css">
+    
+    <style>
+        /* 产品中心专用样式 */
+        .product-filter {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 10px 25px;
+            background: white;
+            border: 2px solid #e5e5e5;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: 500;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .filter-btn.active {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+        
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .product-desc {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .product-specs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .spec-tag {
+            padding: 4px 10px;
+            background: #f0f0f0;
+            border-radius: 15px;
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .product-category {
+            margin-bottom: 60px;
+        }
+        
+        .category-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        .category-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .category-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 15px;
+            }
+            
+            .product-card img {
+                height: 180px;
+            }
+            
+            .product-info {
+                padding: 15px;
+            }
+            
+            .product-title {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="/" class="logo">
+                <img src="/assets/images/common/logo-color.png" alt="佛山彩途金属">
+            </a>
+            
+            <nav>
+                <button class="hamburger-menu">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+                
+                <ul class="nav-menu">
+                    <li><a href="/" class="nav-link">首页</a></li>
+                    <li><a href="/about.html" class="nav-link">关于我们</a></li>
+                    <li><a href="/products.html" class="nav-link active">产品中心</a></li>
+                    <li><a href="/news.html" class="nav-link">新闻中心</a></li>
+                    <li><a href="/factory.html" class="nav-link">工厂实景</a></li>
+                    <li><a href="/contact.html" class="nav-link">联系我们</a></li>
+                    
+                    <li class="language-switcher">
+                        <button class="lang-btn active" data-lang-switch="zh">中文</button>
+                        <button class="lang-btn" data-lang-switch="en">EN</button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main style="padding-top: var(--header-height);">
+        <!-- Hero Section -->
+        <section class="hero" style="height: 300px; background: linear-gradient(135deg, #013D8D 0%, #0250B8 100%); display: flex; align-items: center; justify-content: center;">
+            <div class="container text-center">
+                <h1 style="color: white; font-size: 48px; margin-bottom: 20px;">产品中心</h1>
+                <p style="color: white; font-size: 18px;">卓越品质 · 款式齐全 · 按需定制</p>
+            </div>
+        </section>
+        
+        <!-- Products Section -->
+        <section class="section">
+            <div class="container">
+                <!-- Filter Buttons -->
+                <div class="product-filter">
+                    <button class="filter-btn active" data-filter="all">全部产品</button>
+                    <button class="filter-btn" data-filter="mirror">镜面系列</button>
+                    <button class="filter-btn" data-filter="brushed">拉丝系列</button>
+                    <button class="filter-btn" data-filter="sandblasted">喷砂系列</button>
+                    <button class="filter-btn" data-filter="embossed">压花系列</button>
+                    <button class="filter-btn" data-filter="coated">镀钛系列</button>
+                    <button class="filter-btn" data-filter="plate">平板系列</button>
+                </div>
+                
+                <!-- 镜面系列 -->
+                <div class="product-category" data-category="mirror">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <span style="color: white; font-size: 20px;">镜</span>
+                        </div>
+                        <h2 class="category-title">镜面系列</h2>
+                    </div>
+                    <div class="products-grid">
+                        <div class="product-card" data-animate="fadeInUp">
+                            <img src="/assets/images/products/mirror-8k.jpg" alt="精磨8K镜面钛金不锈钢板">
+                            <div class="product-info">
+                                <h3 class="product-title">精磨8K镜面钛金板</h3>
+                                <p class="product-desc">超高亮度镜面效果，表面光洁如镜，广泛用于高端装饰</p>
+                                <div class="product-specs">
+                                    <span class="spec-tag">8K镜面</span>
+                                    <span class="spec-tag">304/316L</span>
+                                    <span class="spec-tag">0.4-3.0mm</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card" data-animate="fadeInUp" data-animate-delay="100">
+                            <img src="/assets/images/products/mirror-6k.jpg" alt="精磨6K镜面铝白色不锈钢板">
+                            <div class="product-info">
+                                <h3 class="product-title">精磨6K镜面铝白色板</h3>
+                                <p class="product-desc">优质镜面处理，铝白色泽，适用于电梯装饰等领域</p>
+                                <div class="product-specs">
+                                    <span class="spec-tag">6K镜面</span>
+                                    <span class="spec-tag">201/304</span>
+                                    <span class="spec-tag">0.3-2.0mm</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card" data-animate="fadeInUp" data-animate-delay="200">
+                            <img src="/assets/images/products/mirror-color.jpg" alt="宝石蓝拉丝不锈钢板">
+                            <div class="product-info">
+                                <h3 class="product-title">宝石蓝拉丝板</h3>
+                                <p class="product-desc">独特宝石蓝色调，拉丝纹理，豪华大气</p>
+                                <div class="product-specs">
+                                    <span class="spec-tag">彩色镜面</span>
+                                    <span class="spec-tag">304</span>
+                                    <span class="spec-tag">定制厚度</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 拉丝系列 -->
+                <div class="product-category" data-category="brushed">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <span style="color: white; font-size: 20px;">拉</span>
+                        </div>
+                        <h2 class="category-title">拉丝系列</h2>
+                    </div>
+                    <div class="products-grid">
+                        <div class="product-card" data-animate="fadeInUp">
+                            <img src="/assets/images/products/brushed-straight.jpg" alt="直纹拉丝不锈钢板">
+                            <div class="product-info">
+                                <h3 class="product-title">直纹拉丝板</h3>
+                                <p class="product-desc">经典直纹拉丝工艺，纹理清晰，手感细腻</p>
+                                <div class="product-specs">
+                                    <span class="spec-tag">直纹拉丝</span>
+                                    <span class="spec-tag">304/316</span>
+                                    <span class="spec-tag">0.5-3.0mm</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card" data-animate="fadeInUp" data-animate-delay="100">
+                            <img src="/assets/images/products/brushed-cross.jpg" alt="交叉拉丝不锈钢板">
+                            <div class="product-info">
+                                <h3 class="product-title">交叉拉丝板</h3>
+                                <p class="product-desc">交叉纹理设计，独特视觉效果，防指纹处理</p>
+                                <div class="product-specs">
+                                    <span class="spec-tag">交叉拉丝</span>
+                                    <span class="spec-tag">201/304</span>
+                                    <span class="spec-tag">0.4-2.0mm</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card" data-animate="fadeInUp" data-animate-delay="200">
+                            <img src="/assets/images/products/brushed-circular.jpg" alt="乱纹拉丝不锈钢板">
+                            <div class="product-info">
+                                <h3 class="product-title">乱纹拉丝板</h3>
+                                <p class="product-desc">自然乱纹效果，艺术感强，适合创意装饰</p>
+                                <div class="product-specs">
+                                    <span class="spec-tag">乱纹拉丝</span>
+                                    <span class="spec-tag">304</span>
+                                    <span class="spec-tag">定制规格</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 喷砂系列 -->
+                <div class="product-category" data-category="sandblasted">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <span style="color: white; font-size: 20px;">砂</span>
+                        </div>
+                        <h2 class="category-title">喷砂系列</h2>
+                    </div>
+                    <div class="products-grid">
+                        <div class="product-card" data-animate="fadeInUp">
+                            <img src="/assets/images/products/sandblast-fine.jpg" alt="细砂面不锈钢板">
+                            <div class="product-info">
+                                <h3 class="product-title">细砂面板</h3>
+                                <p class="product-desc">细腻喷砂处理，哑光质感，防指纹效果好</p>
+                                <div class="product-specs">
+                                    <span class="spec-tag">细喷砂</span>
+                                    <span class="spec-tag">304/316L</span>
+                                    <span class="spec-tag">0.6-3.0mm</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card" data-animate="fadeInUp" data-animate-delay="100">
+                            <img src="/assets/images/products/sandblast-coarse.jpg" alt="粗砂面不锈钢板">
+                            <div class="product-info">
+                                <h3 class="product-title">粗砂面板</h3>
+                                <p class="product-desc">粗犷喷砂纹理，立体感强，适合工业风装饰</p>
+                                <div class="product-specs">
+                                    <span class="spec-tag">粗喷砂</span>
+                                    <span class="spec-tag">201/304</span>
+                                    <span class="spec-tag">0.8-2.5mm</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 压花系列 -->
+                <div class="product-category" data-category="embossed">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <span style="color: white; font-size: 20px;">花</span>
+                        </div>
+                        <h2 class="category-title">压花系列</h2>
+                    </div>
+                    <div class="products-grid">
+                        <div class="product-card" data-animate="fadeInUp">
+                            <img src="/assets/images/products/embossed-diamond.jpg" alt="菱形压花不锈钢板">
+                            <div class="product-info">
+                                <h3 class="product-title">菱形压花板</h3>
+                                <p class="product-desc">经典菱形花纹，防滑耐磨，广泛用于地板装饰</p>
+                                <div class="product-specs">
+                                    <span class="spec-tag">菱形花纹</span>
+                                    <span class="spec-tag">304/316</span>
+                                    <span class="spec-tag">1.0-4.0mm</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card" data-animate="fadeInUp" data-animate-delay="100">
+                            <img src="/assets/images/products/embossed-cube.jpg" alt="立方体压花不锈钢板">
+                            <div class="product-info">
+                                <h3 class="product-title">立方体压花板</h3>
+                                <p class="product-desc">3D立方体效果，视觉冲击力强，现代感十足</p>
+                                <div class="product-specs">
+                                    <span class="spec-tag">立方体纹</span>
+                                    <span class="spec-tag">201/304</span>
+                                    <span class="spec-tag">0.8-2.0mm</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card" data-animate="fadeInUp" data-animate-delay="200">
+                            <img src="/assets/images/products/embossed-water.jpg" alt="水波纹压花不锈钢板">
+                            <div class="product-info">
+                                <h3 class="product-title">水波纹压花板</h3>
+                                <p class="product-desc">流动水波纹理，柔和自然，营造温馨氛围</p>
+                                <div class="product-specs">
+                                    <span class="spec-tag">水波纹</span>
+                                    <span class="spec-tag">304</span>
+                                    <span class="spec-tag">定制厚度</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 镀钛系列 -->
+                <div class="product-category" data-category="coated">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <span style="color: white; font-size: 20px;">钛</span>
+                        </div>
+                        <h2 class="category-title">镀钛系列</h2>
+                    </div>
+                    <div class="products-grid">
+                        <div class="product-card" data-animate="fadeInUp">
+                            <img src="/assets/images/products/titanium-gold.jpg" alt="钛金不锈钢板">
+                            <div class="product-info">
+                                <h3 class="product-title">钛金板</h3>
+                                <p class="product-desc">真空镀钛工艺，金色光泽，永不褪色</p>
+                                <div class="product-specs">
+                                    <span class="spec-tag">钛金</span>
+                                    <span class="spec-tag">304/316L</span>
+                                    <span class="spec-tag">0.5-2.0mm</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card" data-animate="fadeInUp" data-animate-delay="100">
+                            <img src="/assets/images/products/titanium-black.jpg" alt="黑钛不锈钢板">
+                            <div class="product-info">
+                                <h3 class="product-title">黑钛板</h3>
+                                <p class="product-desc">深邃黑钛涂层，高贵典雅，耐腐蚀性强</p>
+                                <div class="product-specs">
+                                    <span class="spec-tag">黑钛</span>
+                                    <span class="spec-tag">304</span>
+                                    <span class="spec-tag">0.6-1.5mm</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card" data-animate="fadeInUp" data-animate-delay="200">
+                            <img src="/assets/images/products/titanium-rose.jpg" alt="玫瑰金不锈钢板">
+                            <div class="product-info">
+                                <h3 class="product-title">玫瑰金板</h3>
+                                <p class="product-desc">浪漫玫瑰金色调，温暖高雅，深受设计师喜爱</p>
+                                <div class="product-specs">
+                                    <span class="spec-tag">玫瑰金</span>
+                                    <span class="spec-tag">304/316</span>
+                                    <span class="spec-tag">定制规格</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 平板系列 -->
+                <div class="product-category" data-category="plate">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <span style="color: white; font-size: 20px;">板</span>
+                        </div>
+                        <h2 class="category-title">平板系列</h2>
+                    </div>
+                    <div class="products-grid">
+                        <div class="product-card" data-animate="fadeInUp">
+                            <img src="/assets/images/products/plate-2b.jpg" alt="2B面不锈钢板">
+                            <div class="product-info">
+                                <h3 class="product-title">2B面平板</h3>
+                                <p class="product-desc">标准2B表面处理，广泛应用于各类加工</p>
+                                <div class="product-specs">
+                                    <span class="spec-tag">2B面</span>
+                                    <span class="spec-tag">201/304/316</span>
+                                    <span class="spec-tag">0.3-10mm</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card" data-animate="fadeInUp" data-animate-delay="100">
+                            <img src="/assets/images/products/plate-ba.jpg" alt="BA面不锈钢板">
+                            <div class="product-info">
+                                <h3 class="product-title">BA面平板</h3>
+                                <p class="product-desc">光亮退火处理，表面光洁度高</p>
+                                <div class="product-specs">
+                                    <span class="spec-tag">BA面</span>
+                                    <span class="spec-tag">304/430</span>
+                                    <span class="spec-tag">0.2-3.0mm</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card" data-animate="fadeInUp" data-animate-delay="200">
+                            <img src="/assets/images/products/plate-no1.jpg" alt="NO.1面不锈钢板">
+                            <div class="product-info">
+                                <h3 class="product-title">NO.1面平板</h3>
+                                <p class="product-desc">热轧表面，适合工业应用和结构件</p>
+                                <div class="product-specs">
+                                    <span class="spec-tag">NO.1面</span>
+                                    <span class="spec-tag">304/316L</span>
+                                    <span class="spec-tag">3.0-20mm</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CTA Section -->
+        <section class="section" style="background: linear-gradient(135deg, #013D8D 0%, #0250B8 100%); color: white;">
+            <div class="container text-center">
+                <h2 style="margin-bottom: 20px;">需要定制产品？</h2>
+                <p style="font-size: 18px; margin-bottom: 30px;">我们提供专业的不锈钢定制服务，满足您的个性化需求</p>
+                <a href="/contact.html" class="btn" style="background: white; color: var(--primary-color); padding: 15px 40px; border-radius: 25px; display: inline-block; font-weight: 600;">立即咨询</a>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer" style="background: #2c3e50; color: white; padding: 50px 0 30px;">
+        <div class="container">
+            <div class="text-center">
+                <p>© 2024 佛山彩途金属有限公司 版权所有</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script src="/assets/js/main.js"></script>
+    <script src="/assets/js/language-switcher.js"></script>
+    <script src="/assets/js/lazy-load.js"></script>
+    <script>
+        // 产品筛选功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const categories = document.querySelectorAll('.product-category');
+            
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const filter = this.getAttribute('data-filter');
+                    
+                    // 更新按钮状态
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // 显示/隐藏分类
+                    if (filter === 'all') {
+                        categories.forEach(cat => cat.style.display = 'block');
+                    } else {
+                        categories.forEach(cat => {
+                            if (cat.getAttribute('data-category') === filter) {
+                                cat.style.display = 'block';
+                            } else {
+                                cat.style.display = 'none';
+                            }
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

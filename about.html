@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    
+    <!-- SEO Meta Tags -->
+    <title>关于我们 - 佛山彩途金属有限公司 | 专业不锈钢制造商</title>
+    <meta name="description" content="佛山彩途金属有限公司成立于顺德陈村，拥有4000平方米自有工厂，专业生产不锈钢板材。致力于打造工贸一体的高档装饰建材品牌。">
+    <meta name="keywords" content="佛山彩途金属,公司介绍,不锈钢工厂,顺德陈村,装饰建材,企业文化">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+    <link rel="stylesheet" href="/assets/css/animations.css">
+    
+    <style>
+        /* 关于我们页面专用样式 */
+        .about-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 50px;
+            border-bottom: 2px solid #e5e5e5;
+        }
+        
+        .tab-btn {
+            padding: 15px 30px;
+            background: none;
+            border: none;
+            font-size: 16px;
+            font-weight: 500;
+            color: #666;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-btn:hover {
+            color: var(--primary-color);
+        }
+        
+        .tab-btn.active {
+            color: var(--primary-color);
+        }
+        
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary-color);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--primary-color);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        
+        .timeline-content {
+            width: 45%;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .timeline-year {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .about-tabs {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .tab-btn {
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+            
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                flex-direction: column;
+                align-items: flex-start;
+                padding-left: 60px;
+            }
+            
+            .timeline-content {
+                width: 100%;
+            }
+            
+            .timeline-year {
+                left: 0;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="/" class="logo">
+                <img src="/assets/images/common/logo-color.png" alt="佛山彩途金属">
+            </a>
+            
+            <nav>
+                <button class="hamburger-menu">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+                
+                <ul class="nav-menu">
+                    <li><a href="/" class="nav-link">首页</a></li>
+                    <li><a href="/about.html" class="nav-link active">关于我们</a></li>
+                    <li><a href="/products.html" class="nav-link">产品中心</a></li>
+                    <li><a href="/news.html" class="nav-link">新闻中心</a></li>
+                    <li><a href="/factory.html" class="nav-link">工厂实景</a></li>
+                    <li><a href="/contact.html" class="nav-link">联系我们</a></li>
+                    
+                    <li class="language-switcher">
+                        <button class="lang-btn active" data-lang-switch="zh">中文</button>
+                        <button class="lang-btn" data-lang-switch="en">EN</button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main style="padding-top: var(--header-height);">
+        <!-- Hero Section -->
+        <section class="hero" style="height: 400px; background: linear-gradient(135deg, #013D8D 0%, #0250B8 100%); display: flex; align-items: center; justify-content: center;">
+            <div class="container text-center">
+                <h1 style="color: white; font-size: 48px; margin-bottom: 20px;" data-animate="fadeInDown">关于我们</h1>
+                <p style="color: white; font-size: 20px;" data-animate="fadeInUp" data-animate-delay="200">高端定制不锈钢，心直首选企业</p>
+            </div>
+        </section>
+        
+        <!-- About Tabs Section -->
+        <section class="section">
+            <div class="container">
+                <!-- Tab Navigation -->
+                <div class="about-tabs">
+                    <button class="tab-btn active" data-tab="intro">公司介绍</button>
+                    <button class="tab-btn" data-tab="history">发展历程</button>
+                    <button class="tab-btn" data-tab="team">旗下公司</button>
+                    <button class="tab-btn" data-tab="culture">企业文化</button>
+                    <button class="tab-btn" data-tab="certifications">资质认证</button>
+                </div>
+                
+                <!-- Tab Contents -->
+                <!-- 公司介绍 -->
+                <div class="tab-content active" id="intro">
+                    <div class="grid grid-2" style="align-items: center; gap: 50px;">
+                        <div data-animate="fadeInLeft">
+                            <h2 style="margin-bottom: 30px;">佛山市彩途金属有限公司</h2>
+                            <p style="font-size: 18px; line-height: 1.8; margin-bottom: 20px;">
+                                佛山彩途金属有限公司位于全国著名的不锈钢生产基地——顺德陈村广隆工业十四路4号12A。
+                            </p>
+                            <p style="font-size: 16px; line-height: 1.8; margin-bottom: 20px;">
+                                公司自有生产工厂4000平方米，配备有专业销售团队、服务对接平台以及物流仓储发货链。主要生产200系/300系/400系不锈钢卷平板、彩色卷板、高端彩色定制板、压花卷板、电梯门套成品板等不锈钢制品。
+                            </p>
+                            <p style="font-size: 16px; line-height: 1.8;">
+                                我们致力于打造工贸一体的高档装饰建材品牌，秉承"彩途连接世界"的企业愿景，为客户提供高品质的不锈钢材料和定制服务。
+                            </p>
+                            
+                            <div style="margin-top: 40px; display: flex; gap: 40px;">
+                                <div>
+                                    <h3 style="color: var(--primary-color); font-size: 36px; margin-bottom: 10px;">4000㎡</h3>
+                                    <p>自有工厂面积</p>
+                                </div>
+                                <div>
+                                    <h3 style="color: var(--primary-color); font-size: 36px; margin-bottom: 10px;">200+</h3>
+                                    <p>专业团队</p>
+                                </div>
+                                <div>
+                                    <h3 style="color: var(--primary-color); font-size: 36px; margin-bottom: 10px;">99.9%</h3>
+                                    <p>产品合格率</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div data-animate="fadeInRight">
+                            <img src="/assets/images/about/company-main.jpg" alt="公司总部" style="width: 100%; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 发展历程 -->
+                <div class="tab-content" id="history">
+                    <h2 style="text-align: center; margin-bottom: 50px;">发展历程</h2>
+                    <div class="timeline">
+                        <div class="timeline-item" data-animate="fadeInLeft">
+                            <div class="timeline-content">
+                                <h3>创立佛山市彩途不锈钢有限公司</h3>
+                                <p>将原格景销售商品广告与传销不锈钢贸易相结合，开启不锈钢事业的之路。</p>
+                            </div>
+                            <div class="timeline-year">2007</div>
+                        </div>
+                        
+                        <div class="timeline-item" data-animate="fadeInRight" data-animate-delay="200">
+                            <div class="timeline-content">
+                                <h3>成立佛山市大美不锈钢有限公司</h3>
+                                <p>快速发展，扩大经营规模，提供更多产品种类。</p>
+                            </div>
+                            <div class="timeline-year">2015</div>
+                        </div>
+                        
+                        <div class="timeline-item" data-animate="fadeInLeft" data-animate-delay="400">
+                            <div class="timeline-content">
+                                <h3>成立佛山市精进不锈钢有限公司</h3>
+                                <p>进一步拓展业务领域，专注高端定制服务。</p>
+                            </div>
+                            <div class="timeline-year">2018</div>
+                        </div>
+                        
+                        <div class="timeline-item" data-animate="fadeInRight" data-animate-delay="600">
+                            <div class="timeline-content">
+                                <h3>成立佛山市新进程不锈钢有限公司</h3>
+                                <p>整合资源，打造完整产业链，实现工贸一体化。</p>
+                            </div>
+                            <div class="timeline-year">2020</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 旗下公司 -->
+                <div class="tab-content" id="team">
+                    <h2 style="text-align: center; margin-bottom: 50px;">旗下公司</h2>
+                    <div class="grid grid-2" style="gap: 30px;">
+                        <div class="hover-lift" style="padding: 30px; background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+                            <h3 style="color: var(--primary-color); margin-bottom: 20px;">出发</h3>
+                            <p style="font-size: 24px; font-weight: bold; margin-bottom: 15px;">佛山市彩途不锈钢有限公司</p>
+                            <p>专注于不锈钢原材料的生产与销售，提供高品质的不锈钢板材。</p>
+                        </div>
+                        
+                        <div class="hover-lift" style="padding: 30px; background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+                            <h3 style="color: var(--primary-color); margin-bottom: 20px;">成长</h3>
+                            <p style="font-size: 24px; font-weight: bold; margin-bottom: 15px;">佛山市大美不锈钢有限公司</p>
+                            <p>致力于不锈钢深加工，提供定制化的不锈钢解决方案。</p>
+                        </div>
+                        
+                        <div class="hover-lift" style="padding: 30px; background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+                            <h3 style="color: var(--primary-color); margin-bottom: 20px;">精进</h3>
+                            <p style="font-size: 24px; font-weight: bold; margin-bottom: 15px;">佛山市精进不锈钢有限公司</p>
+                            <p>专业从事高端不锈钢装饰材料的研发与制造。</p>
+                        </div>
+                        
+                        <div class="hover-lift" style="padding: 30px; background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+                            <h3 style="color: var(--primary-color); margin-bottom: 20px;">新征程</h3>
+                            <p style="font-size: 24px; font-weight: bold; margin-bottom: 15px;">佛山市新进程不锈钢有限公司</p>
+                            <p>整合产业链资源，提供一站式不锈钢采购服务。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 企业文化 -->
+                <div class="tab-content" id="culture">
+                    <div style="text-align: center; margin-bottom: 50px;">
+                        <h2>企业文化</h2>
+                    </div>
+                    
+                    <div class="grid grid-3" style="gap: 30px; margin-bottom: 50px;">
+                        <div class="text-center hover-lift" style="padding: 40px; background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+                            <div style="width: 80px; height: 80px; margin: 0 auto 20px; background: var(--primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <span style="color: white; font-size: 36px;">愿</span>
+                            </div>
+                            <h3 style="margin-bottom: 15px;">企业愿景</h3>
+                            <p>成为国际一流的不锈钢装饰材料供应商</p>
+                        </div>
+                        
+                        <div class="text-center hover-lift" style="padding: 40px; background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+                            <div style="width: 80px; height: 80px; margin: 0 auto 20px; background: var(--secondary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <span style="color: white; font-size: 36px;">使</span>
+                            </div>
+                            <h3 style="margin-bottom: 15px;">企业使命</h3>
+                            <p>为全球客户提供优质不锈钢材料解决方案</p>
+                        </div>
+                        
+                        <div class="text-center hover-lift" style="padding: 40px; background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+                            <div style="width: 80px; height: 80px; margin: 0 auto 20px; background: var(--accent-color); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <span style="color: white; font-size: 36px;">值</span>
+                            </div>
+                            <h3 style="margin-bottom: 15px;">核心价值观</h3>
+                            <p>品质第一、客户至上、创新发展、合作共赢</p>
+                        </div>
+                    </div>
+                    
+                    <div style="background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%); padding: 40px; border-radius: 12px;">
+                        <h3 style="text-align: center; margin-bottom: 30px;">经营理念</h3>
+                        <div class="grid grid-2" style="gap: 30px;">
+                            <div>
+                                <h4 style="color: var(--primary-color); margin-bottom: 10px;">品质保证</h4>
+                                <p>严格的质量控制体系，产品合格率达99.9%以上</p>
+                            </div>
+                            <div>
+                                <h4 style="color: var(--primary-color); margin-bottom: 10px;">专业团队</h4>
+                                <p>经验丰富的技术团队，提供专业解决方案</p>
+                            </div>
+                            <div>
+                                <h4 style="color: var(--primary-color); margin-bottom: 10px;">创新技术</h4>
+                                <p>抗菌技术等多项专利，引领行业发展</p>
+                            </div>
+                            <div>
+                                <h4 style="color: var(--primary-color); margin-bottom: 10px;">自有工厂</h4>
+                                <p>4000平方米现代化生产基地，从源头把控质量</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 资质认证 -->
+                <div class="tab-content" id="certifications">
+                    <h2 style="text-align: center; margin-bottom: 50px;">资质认证</h2>
+                    <p style="text-align: center; font-size: 18px; margin-bottom: 50px;">多项权威认证，品质值得信赖</p>
+                    
+                    <div class="grid grid-4" style="gap: 30px;">
+                        <div class="text-center hover-lift" style="padding: 30px; background: white; border-radius: 12px;">
+                            <img src="/assets/images/certifications/iso9001.png" alt="ISO9001认证" style="width: 100px; height: 100px; margin: 0 auto 20px;">
+                            <h4>ISO9001</h4>
+                            <p>质量管理体系认证</p>
+                        </div>
+                        
+                        <div class="text-center hover-lift" style="padding: 30px; background: white; border-radius: 12px;">
+                            <img src="/assets/images/certifications/iso14001.png" alt="ISO14001认证" style="width: 100px; height: 100px; margin: 0 auto 20px;">
+                            <h4>ISO14001</h4>
+                            <p>环境管理体系认证</p>
+                        </div>
+                        
+                        <div class="text-center hover-lift" style="padding: 30px; background: white; border-radius: 12px;">
+                            <img src="/assets/images/certifications/antibacterial.png" alt="抗菌认证" style="width: 100px; height: 100px; margin: 0 auto 20px;">
+                            <h4>抗菌产品认证</h4>
+                            <p>抗菌率达99.9%</p>
+                        </div>
+                        
+                        <div class="text-center hover-lift" style="padding: 30px; background: white; border-radius: 12px;">
+                            <img src="/assets/images/certifications/hightech.png" alt="高新技术企业" style="width: 100px; height: 100px; margin: 0 auto 20px;">
+                            <h4>高新技术企业</h4>
+                            <p>科技创新认定</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer" style="background: #2c3e50; color: white; padding: 50px 0 30px;">
+        <div class="container">
+            <div class="grid grid-4" style="gap: 30px; margin-bottom: 30px;">
+                <div>
+                    <h4 style="margin-bottom: 20px;">关于彩途</h4>
+                    <p style="color: #bdc3c7;">佛山彩途金属有限公司，专业的不锈钢材料供应商。</p>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 20px;">快速链接</h4>
+                    <ul style="list-style: none;">
+                        <li><a href="/products.html" style="color: #bdc3c7;">产品中心</a></li>
+                        <li><a href="/factory.html" style="color: #bdc3c7;">工厂实景</a></li>
+                        <li><a href="/contact.html" style="color: #bdc3c7;">联系我们</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 20px;">联系方式</h4>
+                    <p style="color: #bdc3c7;">电话：139-2774-0021</p>
+                    <p style="color: #bdc3c7;">邮箱：info@caitumetal.com</p>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 20px;">关注我们</h4>
+                    <p style="color: #bdc3c7;">扫码关注微信公众号</p>
+                </div>
+            </div>
+            <div style="text-align: center; padding-top: 30px; border-top: 1px solid #34495e;">
+                <p style="color: #95a5a6;">© 2024 佛山彩途金属有限公司 版权所有</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script src="/assets/js/main.js"></script>
+    <script src="/assets/js/language-switcher.js"></script>
+    <script>
+        // 标签切换功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const targetTab = this.getAttribute('data-tab');
+                    
+                    // 移除所有active类
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    // 添加active类到当前元素
+                    this.classList.add('active');
+                    document.getElementById(targetTab).classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

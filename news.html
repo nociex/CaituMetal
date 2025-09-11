@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    
+    <!-- SEO Meta Tags -->
+    <title>新闻中心 - 佛山彩途金属有限公司</title>
+    <meta name="description" content="彩途金属新闻中心，提供最新的公司动态、行业资讯和技术分享。了解不锈钢行业发展趋势，获取专业技术知识。">
+    <meta name="keywords" content="彩途金属新闻,不锈钢资讯,行业动态,技术文章,公司新闻,不锈钢技术">
+    <meta name="author" content="佛山彩途金属有限公司">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.caitumetal.com/news.html">
+    <meta property="og:title" content="新闻中心 - 佛山彩途金属有限公司">
+    <meta property="og:description" content="获取彩途金属最新动态、行业资讯和技术分享">
+    <meta property="og:image" content="https://www.caitumetal.com/assets/images/og-news.jpg">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://www.caitumetal.com/news.html">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/assets/images/common/favicon.png">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+    <link rel="stylesheet" href="/assets/css/print.css" media="print">
+    
+    <!-- News Styles -->
+    <style>
+        /* 新闻中心专用样式 */
+        .news-hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+        
+        .news-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .news-hero p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* 搜索和筛选区域 */
+        .news-filters {
+            background: var(--bg-light);
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .filter-container {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 10px;
+            min-width: 300px;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .search-btn {
+            padding: 12px 20px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .search-btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        .category-filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .category-btn {
+            padding: 10px 20px;
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        .category-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .category-btn:hover {
+            border-color: var(--primary-color);
+        }
+        
+        /* 新闻网格 */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .news-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .news-card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: var(--bg-light);
+        }
+        
+        .news-card-content {
+            padding: 25px;
+        }
+        
+        .news-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+        
+        .news-category {
+            background: var(--primary-light);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .news-category.company {
+            background: var(--primary-color);
+        }
+        
+        .news-category.industry {
+            background: var(--secondary-color);
+        }
+        
+        .news-category.tech {
+            background: var(--accent-color);
+        }
+        
+        .news-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .news-excerpt {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .news-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .news-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.3s ease;
+        }
+        
+        .news-link:hover {
+            color: var(--primary-dark);
+        }
+        
+        .news-views {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+        
+        .featured-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--secondary-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        /* 分页 */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+        
+        .pagination-btn {
+            padding: 10px 15px;
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            min-width: 45px;
+            text-align: center;
+        }
+        
+        .pagination-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .pagination-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .pagination-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .pagination-info {
+            margin: 0 20px;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        /* 空状态 */
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            color: var(--text-secondary);
+        }
+        
+        .empty-state img {
+            width: 200px;
+            height: 150px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+        
+        .empty-state h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+        
+        .empty-state p {
+            font-size: 14px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        /* 加载状态 */
+        .loading-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--border-color);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .news-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .filter-container {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 20px;
+            }
+            
+            .search-box {
+                min-width: auto;
+            }
+            
+            .category-filters {
+                justify-content: center;
+            }
+            
+            .news-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .pagination {
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+            
+            .pagination-info {
+                width: 100%;
+                order: -1;
+                margin: 0 0 15px 0;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <!-- Logo -->
+            <a href="/" class="logo" aria-label="佛山彩途金属首页">
+                <img src="/assets/images/common/logo-color.png" alt="佛山彩途金属" width="150" height="50">
+            </a>
+            
+            <!-- Navigation -->
+            <nav role="navigation" aria-label="主导航">
+                <button class="hamburger-menu" aria-label="菜单" aria-expanded="false" aria-controls="nav-menu">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+                
+                <ul class="nav-menu" id="nav-menu" aria-hidden="false">
+                    <li><a href="/" class="nav-link">首页</a></li>
+                    <li><a href="/about.html" class="nav-link">关于我们</a></li>
+                    <li><a href="/products.html" class="nav-link">产品中心</a></li>
+                    <li><a href="/media.html" class="nav-link">媒体中心</a></li>
+                    <li><a href="/news.html" class="nav-link active">新闻中心</a></li>
+                    <li><a href="/factory.html" class="nav-link">工厂实景</a></li>
+                    <li><a href="/contact.html" class="nav-link">联系我们</a></li>
+                    
+                    <!-- Language Switcher -->
+                    <li class="language-switcher">
+                        <button class="lang-btn active" data-lang-switch="zh" aria-label="中文">中文</button>
+                        <button class="lang-btn" data-lang-switch="en" aria-label="English">EN</button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main id="main">
+        <!-- News Hero Section -->
+        <section class="news-hero">
+            <div class="container">
+                <h1>新闻中心</h1>
+                <p>获取彩途金属最新动态、行业资讯和专业技术分享，了解不锈钢行业发展趋势</p>
+            </div>
+        </section>
+        
+        <!-- Filters Section -->
+        <section class="news-filters">
+            <div class="container">
+                <div class="filter-container">
+                    <!-- 搜索框 -->
+                    <div class="search-box">
+                        <input type="text" class="search-input" id="searchInput" placeholder="搜索新闻标题、内容或标签...">
+                        <button class="search-btn" id="searchBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                            搜索
+                        </button>
+                    </div>
+                    
+                    <!-- 分类筛选 -->
+                    <div class="category-filters">
+                        <button class="category-btn active" data-category="all">全部</button>
+                        <button class="category-btn" data-category="company">公司新闻</button>
+                        <button class="category-btn" data-category="industry">行业动态</button>
+                        <button class="category-btn" data-category="tech">技术文章</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- News Content -->
+        <section class="section">
+            <div class="container">
+                <!-- 加载状态 -->
+                <div class="loading-state" id="loadingState" style="display: none;">
+                    <div class="loading-spinner"></div>
+                    <p>正在加载新闻...</p>
+                </div>
+                
+                <!-- 新闻网格 -->
+                <div class="news-grid" id="newsGrid">
+                    <!-- 新闻卡片将通过JavaScript动态生成 -->
+                </div>
+                
+                <!-- 空状态 -->
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <svg width="200" height="150" viewBox="0 0 200 150" fill="none">
+                        <rect x="20" y="40" width="160" height="90" rx="8" fill="#f0f0f0"/>
+                        <circle cx="60" cy="70" r="8" fill="#ddd"/>
+                        <rect x="80" y="66" width="80" height="8" rx="4" fill="#ddd"/>
+                        <rect x="80" y="80" width="60" height="6" rx="3" fill="#ddd"/>
+                        <rect x="30" y="100" width="140" height="20" rx="4" fill="#ddd"/>
+                    </svg>
+                    <h3>暂无相关新闻</h3>
+                    <p>抱歉，没有找到符合条件的新闻。请尝试调整搜索关键词或选择其他分类。</p>
+                </div>
+                
+                <!-- 分页 -->
+                <div class="pagination" id="pagination" style="display: none;">
+                    <button class="pagination-btn" id="prevBtn" disabled>上一页</button>
+                    <div class="pagination-numbers" id="paginationNumbers"></div>
+                    <button class="pagination-btn" id="nextBtn">下一页</button>
+                    <div class="pagination-info" id="paginationInfo"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <img src="/assets/images/common/logo-white.png" alt="佛山彩途金属" style="height: 40px; margin-bottom: 1rem;">
+                    <p>佛山彩途金属有限公司专注于不锈钢材料的生产与销售，为客户提供高品质的装饰建材解决方案。</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="/about.html">关于我们</a></li>
+                        <li><a href="/products/">产品中心</a></li>
+                        <li><a href="/quality-control.html">质量控制</a></li>
+                        <li><a href="/contact.html">联系我们</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>产品系列</h4>
+                    <ul>
+                        <li><a href="/products/stainless-steel-coils.html">不锈钢卷板</a></li>
+                        <li><a href="/products/color-coated-sheets.html">彩色不锈钢板</a></li>
+                        <li><a href="/products/antibacterial-steel.html">抗菌不锈钢</a></li>
+                        <li><a href="/products/custom-products.html">定制产品</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>联系信息</h4>
+                    <p>地址：广东省佛山市顺德区陈村镇广隆工业十四路4号12A</p>
+                    <p>电话：<a href="tel:+8615918106567">+86 15918106567</a> 彭小姐</p>
+                    <p>电话：<a href="tel:+8613802686508">+86 13802686508</a> 戴先生</p>
+                    <p>邮箱：<a href="mailto:35291430@qq.com">35291430@qq.com</a></p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 佛山彩途金属有限公司 版权所有 | <a href="/privacy.html">隐私政策</a> | <a href="/terms.html">使用条款</a></p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Back to Top Button -->
+    <button class="back-to-top" aria-label="返回顶部">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 19V5M5 12l7-7 7 7"/>
+        </svg>
+    </button>
+    
+    <!-- Fixed Sidebar -->
+    <div class="fixed-sidebar">
+        <div class="sidebar-item sidebar-qr">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <rect x="7" y="7" width="3" height="3"/>
+                <rect x="14" y="7" width="3" height="3"/>
+                <rect x="7" y="14" width="3" height="3"/>
+                <rect x="14" y="14" width="3" height="3"/>
+            </svg>
+            <div class="qr-popup">
+                <img src="/assets/images/common/qrcode.png" alt="微信二维码">
+                <p style="font-size: 12px; text-align: center; margin-top: 5px;">扫码咨询</p>
+            </div>
+        </div>
+        <div class="sidebar-item" onclick="window.location.href='tel:+8615918106567'">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="/assets/js/language-switcher.js"></script>
+    <script src="/assets/js/main.js"></script>
+    <script src="/assets/js/lazy-load.js"></script>
+    <script src="/assets/js/news-data.js"></script>
+    
+    <!-- News Page Script -->
+    <script>
+        /**
+         * 新闻中心页面交互逻辑
+         * 包括分类筛选、搜索、分页等功能
+         */
+        class NewsPage {
+            constructor() {
+                this.currentCategory = 'all';
+                this.currentSearchTerm = '';
+                this.currentPage = 1;
+                this.itemsPerPage = 6;
+                this.allNews = [];
+                this.filteredNews = [];
+                
+                this.init();
+            }
+            
+            init() {
+                this.bindEvents();
+                this.loadNews();
+            }
+            
+            bindEvents() {
+                // 分类筛选事件
+                document.querySelectorAll('.category-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        this.handleCategoryFilter(e.target);
+                    });
+                });
+                
+                // 搜索事件
+                document.getElementById('searchBtn').addEventListener('click', () => {
+                    this.handleSearch();
+                });
+                
+                document.getElementById('searchInput').addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        this.handleSearch();
+                    }
+                });
+                
+                // 清空搜索框时重新加载
+                document.getElementById('searchInput').addEventListener('input', (e) => {
+                    if (e.target.value === '') {
+                        this.currentSearchTerm = '';
+                        this.currentPage = 1;
+                        this.filterAndRenderNews();
+                    }
+                });
+                
+                // 分页事件
+                document.getElementById('prevBtn').addEventListener('click', () => {
+                    this.goToPage(this.currentPage - 1);
+                });
+                
+                document.getElementById('nextBtn').addEventListener('click', () => {
+                    this.goToPage(this.currentPage + 1);
+                });
+            }
+            
+            loadNews() {
+                this.showLoading();
+                
+                // 模拟异步加载（实际项目中可能从API获取）
+                setTimeout(() => {
+                    this.allNews = NewsData.getAllNews();
+                    this.filterAndRenderNews();
+                    this.hideLoading();
+                }, 500);
+            }
+            
+            handleCategoryFilter(btn) {
+                // 更新激活状态
+                document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // 更新当前分类并重新筛选
+                this.currentCategory = btn.dataset.category;
+                this.currentPage = 1;
+                this.filterAndRenderNews();
+            }
+            
+            handleSearch() {
+                const searchTerm = document.getElementById('searchInput').value.trim();
+                this.currentSearchTerm = searchTerm;
+                this.currentPage = 1;
+                this.filterAndRenderNews();
+            }
+            
+            filterAndRenderNews() {
+                let news = this.allNews;
+                
+                // 按分类筛选
+                if (this.currentCategory !== 'all') {
+                    news = NewsData.getNewsByCategory(this.currentCategory);
+                }
+                
+                // 按搜索关键词筛选
+                if (this.currentSearchTerm) {
+                    news = NewsData.searchNews(this.currentSearchTerm);
+                    
+                    // 如果有分类筛选，需要在搜索结果中再次筛选
+                    if (this.currentCategory !== 'all') {
+                        news = news.filter(article => article.category === this.currentCategory);
+                    }
+                }
+                
+                this.filteredNews = news;
+                this.renderNews();
+                this.renderPagination();
+            }
+            
+            renderNews() {
+                const newsGrid = document.getElementById('newsGrid');
+                const emptyState = document.getElementById('emptyState');
+                
+                // 获取当前页的新闻
+                const paginatedData = NewsData.getPaginatedNews(this.filteredNews, this.currentPage, this.itemsPerPage);
+                const newsToShow = paginatedData.news;
+                
+                if (newsToShow.length === 0) {
+                    newsGrid.style.display = 'none';
+                    emptyState.style.display = 'block';
+                    document.getElementById('pagination').style.display = 'none';
+                    return;
+                }
+                
+                newsGrid.style.display = 'grid';
+                emptyState.style.display = 'none';
+                
+                // 渲染新闻卡片
+                newsGrid.innerHTML = newsToShow.map(article => this.createNewsCard(article)).join('');
+            }
+            
+            createNewsCard(article) {
+                const categoryName = NewsData.categories[article.category].name;
+                const formattedDate = NewsData.formatDate(article.publishDate);
+                const featuredBadge = article.featured ? '<div class="featured-badge">推荐</div>' : '';
+                
+                return `
+                    <article class="news-card">
+                        ${featuredBadge}
+                        <img src="${article.image}" alt="${article.title}" class="news-card-image" 
+                             onerror="this.src='/assets/images/news/default-news.jpg'" loading="lazy">
+                        <div class="news-card-content">
+                            <div class="news-meta">
+                                <span class="news-category ${article.category}">${categoryName}</span>
+                                <span>${formattedDate}</span>
+                            </div>
+                            <h3 class="news-title">${article.title}</h3>
+                            <p class="news-excerpt">${article.excerpt}</p>
+                            <div class="news-footer">
+                                <a href="/news-detail.html?id=${article.id}" class="news-link">
+                                    阅读全文
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M5 12h14m-7-7 7 7-7 7"/>
+                                    </svg>
+                                </a>
+                                <div class="news-views">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                        <circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                    ${article.views}
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }
+            
+            renderPagination() {
+                const pagination = document.getElementById('pagination');
+                const paginationNumbers = document.getElementById('paginationNumbers');
+                const paginationInfo = document.getElementById('paginationInfo');
+                const prevBtn = document.getElementById('prevBtn');
+                const nextBtn = document.getElementById('nextBtn');
+                
+                if (this.filteredNews.length === 0) {
+                    pagination.style.display = 'none';
+                    return;
+                }
+                
+                const paginatedData = NewsData.getPaginatedNews(this.filteredNews, this.currentPage, this.itemsPerPage);
+                const totalPages = paginatedData.totalPages;
+                
+                if (totalPages <= 1) {
+                    pagination.style.display = 'none';
+                    return;
+                }
+                
+                pagination.style.display = 'flex';
+                
+                // 更新上一页/下一页按钮状态
+                prevBtn.disabled = !paginatedData.hasPrevPage;
+                nextBtn.disabled = !paginatedData.hasNextPage;
+                
+                // 生成页码按钮
+                paginationNumbers.innerHTML = this.generatePageNumbers(this.currentPage, totalPages);
+                
+                // 更新分页信息
+                const startItem = (this.currentPage - 1) * this.itemsPerPage + 1;
+                const endItem = Math.min(this.currentPage * this.itemsPerPage, this.filteredNews.length);
+                paginationInfo.innerHTML = `显示 ${startItem}-${endItem} 条，共 ${this.filteredNews.length} 条`;
+                
+                // 绑定页码点击事件
+                paginationNumbers.querySelectorAll('.pagination-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const page = parseInt(e.target.dataset.page);
+                        if (page && page !== this.currentPage) {
+                            this.goToPage(page);
+                        }
+                    });
+                });
+            }
+            
+            generatePageNumbers(currentPage, totalPages) {
+                const pages = [];
+                const maxVisiblePages = 5;
+                
+                let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2));
+                let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+                
+                // 调整起始页，确保显示正确数量的页码
+                if (endPage - startPage + 1 < maxVisiblePages) {
+                    startPage = Math.max(1, endPage - maxVisiblePages + 1);
+                }
+                
+                // 添加第一页和省略号
+                if (startPage > 1) {
+                    pages.push(`<button class="pagination-btn" data-page="1">1</button>`);
+                    if (startPage > 2) {
+                        pages.push(`<span class="pagination-ellipsis">...</span>`);
+                    }
+                }
+                
+                // 添加页码
+                for (let i = startPage; i <= endPage; i++) {
+                    const activeClass = i === currentPage ? 'active' : '';
+                    pages.push(`<button class="pagination-btn ${activeClass}" data-page="${i}">${i}</button>`);
+                }
+                
+                // 添加最后一页和省略号
+                if (endPage < totalPages) {
+                    if (endPage < totalPages - 1) {
+                        pages.push(`<span class="pagination-ellipsis">...</span>`);
+                    }
+                    pages.push(`<button class="pagination-btn" data-page="${totalPages}">${totalPages}</button>`);
+                }
+                
+                return pages.join('');
+            }
+            
+            goToPage(page) {
+                const totalPages = Math.ceil(this.filteredNews.length / this.itemsPerPage);
+                if (page < 1 || page > totalPages) return;
+                
+                this.currentPage = page;
+                this.renderNews();
+                this.renderPagination();
+                
+                // 滚动到顶部
+                document.getElementById('main').scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            showLoading() {
+                document.getElementById('loadingState').style.display = 'block';
+                document.getElementById('newsGrid').style.display = 'none';
+                document.getElementById('emptyState').style.display = 'none';
+                document.getElementById('pagination').style.display = 'none';
+            }
+            
+            hideLoading() {
+                document.getElementById('loadingState').style.display = 'none';
+            }
+        }
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            new NewsPage();
+        });
+    </script>
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "新闻中心 - 佛山彩途金属有限公司",
+        "description": "彩途金属新闻中心，提供最新的公司动态、行业资讯和技术分享",
+        "url": "https://www.caitumetal.com/news.html",
+        "mainEntity": {
+            "@type": "ItemList",
+            "itemListElement": []
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "佛山彩途金属有限公司",
+            "url": "https://www.caitumetal.com"
+        }
+    }
+    </script>
+</body>
+</html>

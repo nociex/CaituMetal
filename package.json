@@ -1,0 +1,36 @@
+{
+  "name": "caitu-metal-website",
+  "version": "1.0.0",
+  "description": "佛山彩途金属有限公司官方网站 - 集成投稿管理系统",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python serve.py",
+    "start": "python -m http.server 8000",
+    "build": "echo 'Static site - no build needed'",
+    "deploy": "vercel --prod",
+    "test": "echo 'No tests specified'"
+  },
+  "keywords": [
+    "stainless-steel",
+    "metal",
+    "manufacturing",
+    "foshan",
+    "website",
+    "cms"
+  ],
+  "author": "佛山彩途金属有限公司",
+  "license": "MIT",
+  "dependencies": {
+    "node-fetch": "^2.6.7",
+    "turndown": "^7.1.2",
+    "slugify": "^1.6.6"
+  },
+  "devDependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/caitu-metal-website.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

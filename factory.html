@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    
+    <!-- SEO Meta Tags -->
+    <title>工厂实景 - 佛山彩途金属有限公司 | 现代化生产基地</title>
+    <meta name="description" content="参观彩途金属4000平方米现代化生产基地，了解先进的生产设备、严格的质量控制体系和专业的生产流程。">
+    <meta name="keywords" content="彩途金属工厂,不锈钢生产线,生产设备,质量控制,工厂实景,生产基地">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/assets/images/common/favicon.png">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+    <link rel="stylesheet" href="/assets/css/animations.css">
+    
+    <style>
+        /* =====================================
+           工厂实景页面专用样式
+           ===================================== */
+        
+        /* Hero区域 */
+        .factory-hero {
+            height: 100vh;
+            min-height: 600px;
+            position: relative;
+            background: linear-gradient(135deg, 
+                rgba(1, 61, 141, 0.9), 
+                rgba(2, 80, 184, 0.8)
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .factory-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('/assets/images/factory/factory-hero-bg.jpg') center/cover;
+            z-index: -1;
+            animation: ken-burns 20s infinite alternate;
+        }
+        
+        @keyframes ken-burns {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+        
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 var(--spacing-md);
+        }
+        
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            margin-bottom: var(--spacing-lg);
+            opacity: 0.9;
+        }
+        
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-lg);
+            flex-wrap: wrap;
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .hero-stat {
+            text-align: center;
+            padding: var(--spacing-sm);
+        }
+        
+        .hero-stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            display: block;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+        
+        .scroll-arrow {
+            width: 30px;
+            height: 30px;
+            border-right: 2px solid white;
+            border-bottom: 2px solid white;
+            transform: rotate(45deg);
+        }
+        
+        /* 分类导航 */
+        .category-nav {
+            background: var(--bg-white);
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: var(--header-height);
+            z-index: 100;
+            padding: var(--spacing-sm) 0;
+        }
+        
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+        }
+        
+        .category-tab {
+            padding: var(--spacing-sm) var(--spacing-md);
+            background: transparent;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            color: var(--text-secondary);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+        
+        .category-tab:hover,
+        .category-tab.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .category-icon {
+            width: 20px;
+            height: 20px;
+        }
+        
+        /* 图片画廊 */
+        .gallery-section {
+            padding: var(--spacing-xxl) 0;
+            min-height: 100vh;
+        }
+        
+        .gallery-header {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .gallery-title {
+            font-size: var(--font-size-h1);
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .gallery-description {
+            font-size: var(--font-size-large);
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            background: var(--bg-light);
+            aspect-ratio: 4/3;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+            filter: brightness(0.9);
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+            filter: brightness(1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                45deg,
+                rgba(1, 61, 141, 0.9) 0%,
+                rgba(2, 80, 184, 0.8) 50%,
+                rgba(255, 184, 0, 0.9) 100%
+            );
+            opacity: 0;
+            transition: opacity var(--transition-normal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: var(--spacing-md);
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-item-title {
+            color: white;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        .gallery-item-desc {
+            color: white;
+            opacity: 0.9;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        
+        .gallery-zoom-icon {
+            position: absolute;
+            top: var(--spacing-sm);
+            right: var(--spacing-sm);
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all var(--transition-normal);
+        }
+        
+        .gallery-item:hover .gallery-zoom-icon {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        /* 分类内容区域 */
+        .category-content {
+            display: none;
+        }
+        
+        .category-content.active {
+            display: block;
+            animation: fadeInUp 0.6s ease;
+        }
+        
+        /* 生产流程区域 */
+        .process-section {
+            background: var(--bg-light);
+            padding: var(--spacing-xxl) 0;
+        }
+        
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-xl);
+        }
+        
+        .process-step {
+            background: white;
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            text-align: center;
+            position: relative;
+            transition: all var(--transition-normal);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .process-step:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .process-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto var(--spacing-md);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .process-number::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--secondary-color), #FF8C00);
+            border-radius: var(--radius-full);
+            opacity: 0;
+            transition: opacity var(--transition-normal);
+            z-index: -1;
+        }
+        
+        .process-step:hover .process-number::before {
+            opacity: 1;
+        }
+        
+        .process-title {
+            font-size: 1.25rem;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-sm);
+            font-weight: 600;
+        }
+        
+        .process-desc {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        /* 工厂数据展示 */
+        .stats-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            padding: var(--spacing-xxl) 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='m0 40l40-40h-40v40zm40 0v-40h-40l40 40z'/%3E%3C/g%3E%3C/svg%3E");
+            animation: pattern-move 20s linear infinite;
+        }
+        
+        @keyframes pattern-move {
+            0% { transform: translateX(0) translateY(0); }
+            100% { transform: translateX(40px) translateY(40px); }
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: var(--spacing-lg);
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all var(--transition-normal);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto var(--spacing-md);
+            background: var(--secondary-color);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: var(--spacing-xs);
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10000;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+        }
+        
+        .lightbox.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .lightbox-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+            margin: auto;
+        }
+        
+        .lightbox img {
+            width: 100%;
+            height: auto;
+            max-width: 90vw;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: var(--radius-md);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: var(--radius-full);
+            transition: all var(--transition-normal);
+        }
+        
+        .lightbox-close:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.1);
+        }
+        
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: var(--radius-full);
+            transition: all var(--transition-normal);
+        }
+        
+        .lightbox-nav:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .lightbox-prev {
+            left: 20px;
+        }
+        
+        .lightbox-next {
+            right: 20px;
+        }
+        
+        .lightbox-info {
+            position: absolute;
+            bottom: -80px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: white;
+        }
+        
+        .lightbox-title {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .lightbox-desc {
+            opacity: 0.8;
+        }
+        
+        /* 加载动画 */
+        .gallery-item.loading {
+            background: var(--bg-light);
+            position: relative;
+        }
+        
+        .gallery-item.loading::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.4), 
+                transparent
+            );
+            animation: shimmer 1.5s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .factory-hero {
+                height: 70vh;
+                min-height: 500px;
+            }
+            
+            .hero-stats {
+                gap: var(--spacing-md);
+            }
+            
+            .hero-stat-number {
+                font-size: 2rem;
+            }
+            
+            .category-tabs {
+                gap: var(--spacing-xs);
+                padding: 0 var(--spacing-sm);
+            }
+            
+            .category-tab {
+                padding: var(--spacing-xs) var(--spacing-sm);
+                font-size: 0.9rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-sm);
+            }
+            
+            .gallery-item {
+                aspect-ratio: 16/9;
+            }
+            
+            .process-grid {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-md);
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: var(--spacing-md);
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .lightbox-nav {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+            }
+            
+            .lightbox-close {
+                top: -40px;
+                font-size: 30px;
+                width: 40px;
+                height: 40px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: var(--spacing-sm);
+            }
+        }
+        
+        /* 无障碍设计 */
+        .gallery-item:focus {
+            outline: 3px solid var(--secondary-color);
+            outline-offset: 3px;
+        }
+        
+        .category-tab:focus {
+            outline: 2px solid var(--secondary-color);
+            outline-offset: 2px;
+        }
+        
+        /* 打印样式 */
+        @media print {
+            .lightbox,
+            .scroll-indicator,
+            .category-nav {
+                display: none !important;
+            }
+            
+            .gallery-item {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <!-- Logo -->
+            <a href="/" class="logo" aria-label="佛山彩途金属首页">
+                <img src="/assets/images/common/logo-color.png" alt="佛山彩途金属" width="150" height="50">
+            </a>
+            
+            <!-- Navigation -->
+            <nav role="navigation" aria-label="主导航">
+                <button class="hamburger-menu" aria-label="菜单" aria-expanded="false" aria-controls="nav-menu">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+                
+                <ul class="nav-menu" id="nav-menu" aria-hidden="false">
+                    <li><a href="/" class="nav-link">首页</a></li>
+                    <li><a href="/about-new.html" class="nav-link">关于我们</a></li>
+                    <li><a href="/products-new.html" class="nav-link">产品中心</a></li>
+                    <li><a href="/media.html" class="nav-link">媒体中心</a></li>
+                    <li><a href="/factory-new.html" class="nav-link active">工厂实景</a></li>
+                    <li><a href="/contact.html" class="nav-link">联系我们</a></li>
+                    
+                    <!-- Language Switcher -->
+                    <li class="language-switcher">
+                        <button class="lang-btn active" data-lang-switch="zh" aria-label="中文">中文</button>
+                        <button class="lang-btn" data-lang-switch="en" aria-label="English">EN</button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main id="main">
+        <!-- Hero Section -->
+        <section class="factory-hero" id="hero">
+            <div class="hero-content">
+                <h1 class="hero-title animated fadeInUp">现代化生产基地</h1>
+                <p class="hero-subtitle animated fadeInUp delay-200">4000平方米标准厂房，先进设备，严格质控</p>
+                
+                <div class="hero-stats animated fadeInUp delay-400">
+                    <div class="hero-stat">
+                        <span class="hero-stat-number" data-count="4000">0</span>
+                        <span class="hero-stat-label">平方米厂房</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-number" data-count="20">0</span>
+                        <span class="hero-stat-label">专业技术人员</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-number" data-count="5000">0</span>
+                        <span class="hero-stat-label">吨年产能</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-number" data-count="99">0</span>
+                        <span class="hero-stat-label">%产品合格率</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="scroll-indicator">
+                <div class="scroll-arrow"></div>
+            </div>
+        </section>
+        
+        <!-- Category Navigation -->
+        <nav class="category-nav" id="categoryNav">
+            <div class="container">
+                <div class="category-tabs">
+                    <a href="#storage" class="category-tab active" data-category="storage">
+                        <svg class="category-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2L2 7V17C2 18.1 2.9 19 4 19H20C21.1 19 22 18.1 22 17V7L12 2M12 4.84L18.23 8H5.77L12 4.84M11 10V17H13V10H11M6 10V17H8V10H6M16 10V17H18V10H16Z"/>
+                        </svg>
+                        仓储中心
+                    </a>
+                    <a href="#production" class="category-tab" data-category="production">
+                        <svg class="category-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8M12,10A2,2 0 0,0 10,12A2,2 0 0,0 12,14A2,2 0 0,0 14,12A2,2 0 0,0 12,10M10,22C9.75,22 9.54,21.82 9.5,21.58L9.13,18.93C8.5,18.68 7.96,18.34 7.44,17.94L4.95,18.95C4.73,19.03 4.46,18.95 4.34,18.73L2.34,15.27C2.21,15.05 2.27,14.78 2.46,14.63L4.57,12.97L4.5,12L4.57,11L2.46,9.37C2.27,9.22 2.21,8.95 2.34,8.73L4.34,5.27C4.46,5.05 4.73,4.96 4.95,5.05L7.44,6.05C7.96,5.66 8.5,5.32 9.13,5.07L9.5,2.42C9.54,2.18 9.75,2 10,2H14C14.25,2 14.46,2.18 14.5,2.42L14.87,5.07C15.5,5.32 16.04,5.66 16.56,6.05L19.05,5.05C19.27,4.96 19.54,5.05 19.66,5.27L21.66,8.73C21.79,8.95 21.73,9.22 21.54,9.37L19.43,11L19.5,12L19.43,13L21.54,14.63C21.73,14.78 21.79,15.05 21.66,15.27L19.66,18.73C19.54,18.95 19.27,19.04 19.05,18.95L16.56,17.95C16.04,18.34 15.5,18.68 14.87,18.93L14.5,21.58C14.46,21.82 14.25,22 14,22H10M11.25,4L10.88,6.61C9.68,6.86 8.62,7.5 7.85,8.39L5.44,7.35L4.69,8.65L6.8,10.2C6.4,11.37 6.4,12.64 6.8,13.8L4.68,15.36L5.43,16.66L7.86,15.62C8.63,16.5 9.68,17.14 10.87,17.38L11.24,20H12.76L13.13,17.39C14.32,17.14 15.37,16.5 16.14,15.62L18.57,16.66L19.32,15.36L17.2,13.81C17.6,12.64 17.6,11.37 17.2,10.2L19.31,8.65L18.56,7.35L16.15,8.39C15.38,7.5 14.32,6.86 13.12,6.62L12.75,4H11.25Z"/>
+                        </svg>
+                        生产中心
+                    </a>
+                    <a href="#testing" class="category-tab" data-category="testing">
+                        <svg class="category-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M7,2V4H8V18A4,4 0 0,0 12,22A4,4 0 0,0 16,18V4H17V2H7M11,16C10.4,16 10,15.6 10,15C10,14.4 10.4,14 11,14C11.6,14 12,14.4 12,15C12,15.6 11.6,16 11,16M13,12C12.4,12 12,11.6 12,11C12,10.4 12.4,10 13,10C13.6,10 14,10.4 14,11C14,11.6 13.6,12 13,12M14,7H10V4H14V7Z"/>
+                        </svg>
+                        测试中心
+                    </a>
+                    <a href="#office" class="category-tab" data-category="office">
+                        <svg class="category-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.46,13.97L5.82,21L12,17.27Z"/>
+                        </svg>
+                        办公环境
+                    </a>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Gallery Sections -->
+        <div class="gallery-sections">
+            <!-- Storage Center -->
+            <section class="gallery-section category-content active" id="storage">
+                <div class="container">
+                    <div class="gallery-header">
+                        <h2 class="gallery-title scroll-reveal">仓储中心</h2>
+                        <p class="gallery-description scroll-reveal">现代化的仓储管理系统，确保原材料和成品的安全存储</p>
+                    </div>
+                    
+                    <div class="gallery-grid" id="storageGallery">
+                        <div class="gallery-item scroll-reveal" data-image="/assets/images/factory/storage/warehouse-overview.jpg" data-title="仓库全景" data-desc="4000平方米标准化仓储空间">
+                            <img src="/assets/images/factory/storage/warehouse-overview.jpg" alt="仓库全景" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="gallery-item-title">仓库全景</h3>
+                                <p class="gallery-item-desc">4000平方米标准化仓储空间</p>
+                            </div>
+                            <div class="gallery-zoom-icon">🔍</div>
+                        </div>
+                        
+                        <div class="gallery-item scroll-reveal delay-100" data-image="/assets/images/factory/storage/raw-materials.jpg" data-title="原材料区" data-desc="分类存储的不锈钢原材料">
+                            <img src="/assets/images/factory/storage/raw-materials.jpg" alt="原材料区" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="gallery-item-title">原材料区</h3>
+                                <p class="gallery-item-desc">分类存储的不锈钢原材料</p>
+                            </div>
+                            <div class="gallery-zoom-icon">🔍</div>
+                        </div>
+                        
+                        <div class="gallery-item scroll-reveal delay-200" data-image="/assets/images/factory/storage/finished-products.jpg" data-title="成品区" data-desc="规范包装的成品存储区">
+                            <img src="/assets/images/factory/storage/finished-products.jpg" alt="成品区" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="gallery-item-title">成品区</h3>
+                                <p class="gallery-item-desc">规范包装的成品存储区</p>
+                            </div>
+                            <div class="gallery-zoom-icon">🔍</div>
+                        </div>
+                        
+                        <div class="gallery-item scroll-reveal delay-300" data-image="/assets/images/factory/storage/loading-dock.jpg" data-title="装卸区" data-desc="高效的货物装卸平台">
+                            <img src="/assets/images/factory/storage/loading-dock.jpg" alt="装卸区" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="gallery-item-title">装卸区</h3>
+                                <p class="gallery-item-desc">高效的货物装卸平台</p>
+                            </div>
+                            <div class="gallery-zoom-icon">🔍</div>
+                        </div>
+                        
+                        <div class="gallery-item scroll-reveal delay-400" data-image="/assets/images/factory/storage/crane-operation.jpg" data-title="起重作业" data-desc="专业的起重设备操作">
+                            <img src="/assets/images/factory/storage/crane-operation.jpg" alt="起重作业" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="gallery-item-title">起重作业</h3>
+                                <p class="gallery-item-desc">专业的起重设备操作</p>
+                            </div>
+                            <div class="gallery-zoom-icon">🔍</div>
+                        </div>
+                        
+                        <div class="gallery-item scroll-reveal delay-500" data-image="/assets/images/factory/storage/inventory-management.jpg" data-title="库存管理" data-desc="智能化的库存管理系统">
+                            <img src="/assets/images/factory/storage/inventory-management.jpg" alt="库存管理" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="gallery-item-title">库存管理</h3>
+                                <p class="gallery-item-desc">智能化的库存管理系统</p>
+                            </div>
+                            <div class="gallery-zoom-icon">🔍</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Production Center -->
+            <section class="gallery-section category-content" id="production">
+                <div class="container">
+                    <div class="gallery-header">
+                        <h2 class="gallery-title scroll-reveal">生产中心</h2>
+                        <p class="gallery-description scroll-reveal">先进的生产设备和工艺，打造高品质不锈钢产品</p>
+                    </div>
+                    
+                    <div class="gallery-grid" id="productionGallery">
+                        <div class="gallery-item scroll-reveal" data-image="/assets/images/factory/production/production-line.jpg" data-title="生产线全景" data-desc="现代化的不锈钢生产流水线">
+                            <img src="/assets/images/factory/production/production-line.jpg" alt="生产线全景" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="gallery-item-title">生产线全景</h3>
+                                <p class="gallery-item-desc">现代化的不锈钢生产流水线</p>
+                            </div>
+                            <div class="gallery-zoom-icon">🔍</div>
+                        </div>
+                        
+                        <div class="gallery-item scroll-reveal delay-100" data-image="/assets/images/factory/production/cutting-machine.jpg" data-title="精密切割" data-desc="高精度数控切割设备">
+                            <img src="/assets/images/factory/production/cutting-machine.jpg" alt="精密切割" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="gallery-item-title">精密切割</h3>
+                                <p class="gallery-item-desc">高精度数控切割设备</p>
+                            </div>
+                            <div class="gallery-zoom-icon">🔍</div>
+                        </div>
+                        
+                        <div class="gallery-item scroll-reveal delay-200" data-image="/assets/images/factory/production/color-coating.jpg" data-title="彩涂工艺" data-desc="先进的彩色涂层处理">
+                            <img src="/assets/images/factory/production/color-coating.jpg" alt="彩涂工艺" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="gallery-item-title">彩涂工艺</h3>
+                                <p class="gallery-item-desc">先进的彩色涂层处理</p>
+                            </div>
+                            <div class="gallery-zoom-icon">🔍</div>
+                        </div>
+                        
+                        <div class="gallery-item scroll-reveal delay-300" data-image="/assets/images/factory/production/rolling-mill.jpg" data-title="轧机设备" data-desc="精密的板材轧制加工">
+                            <img src="/assets/images/factory/production/rolling-mill.jpg" alt="轧机设备" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="gallery-item-title">轧机设备</h3>
+                                <p class="gallery-item-desc">精密的板材轧制加工</p>
+                            </div>
+                            <div class="gallery-zoom-icon">🔍</div>
+                        </div>
+                        
+                        <div class="gallery-item scroll-reveal delay-400" data-image="/assets/images/factory/production/surface-treatment.jpg" data-title="表面处理" data-desc="多种表面处理工艺">
+                            <img src="/assets/images/factory/production/surface-treatment.jpg" alt="表面处理" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="gallery-item-title">表面处理</h3>
+                                <p class="gallery-item-desc">多种表面处理工艺</p>
+                            </div>
+                            <div class="gallery-zoom-icon">🔍</div>
+                        </div>
+                        
+                        <div class="gallery-item scroll-reveal delay-500" data-image="/assets/images/factory/production/quality-inspection.jpg" data-title="质量检验" data-desc="严格的生产质量控制">
+                            <img src="/assets/images/factory/production/quality-inspection.jpg" alt="质量检验" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="gallery-item-title">质量检验</h3>
+                                <p class="gallery-item-desc">严格的生产质量控制</p>
+                            </div>
+                            <div class="gallery-zoom-icon">🔍</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Testing Center -->
+            <section class="gallery-section category-content" id="testing">
+                <div class="container">
+                    <div class="gallery-header">
+                        <h2 class="gallery-title scroll-reveal">测试中心</h2>
+                        <p class="gallery-description scroll-reveal">专业的检测设备和严格的质量控制标准</p>
+                    </div>
+                    
+                    <div class="gallery-grid" id="testingGallery">
+                        <div class="gallery-item scroll-reveal" data-image="/assets/images/factory/testing/lab-overview.jpg" data-title="实验室全景" data-desc="配备先进检测设备的实验室">
+                            <img src="/assets/images/factory/testing/lab-overview.jpg" alt="实验室全景" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="gallery-item-title">实验室全景</h3>
+                                <p class="gallery-item-desc">配备先进检测设备的实验室</p>
+                            </div>
+                            <div class="gallery-zoom-icon">🔍</div>
+                        </div>
+                        
+                        <div class="gallery-item scroll-reveal delay-100" data-image="/assets/images/factory/testing/chemical-analysis.jpg" data-title="化学成分分析" data-desc="精确的材料成分检测">
+                            <img src="/assets/images/factory/testing/chemical-analysis.jpg" alt="化学成分分析" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="gallery-item-title">化学成分分析</h3>
+                                <p class="gallery-item-desc">精确的材料成分检测</p>
+                            </div>
+                            <div class="gallery-zoom-icon">🔍</div>
+                        </div>
+                        
+                        <div class="gallery-item scroll-reveal delay-200" data-image="/assets/images/factory/testing/mechanical-testing.jpg" data-title="力学性能测试" data-desc="全面的机械性能检测">
+                            <img src="/assets/images/factory/testing/mechanical-testing.jpg" alt="力学性能测试" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="gallery-item-title">力学性能测试</h3>
+                                <p class="gallery-item-desc">全面的机械性能检测</p>
+                            </div>
+                            <div class="gallery-zoom-icon">🔍</div>
+                        </div>
+                        
+                        <div class="gallery-item scroll-reveal delay-300" data-image="/assets/images/factory/testing/corrosion-test.jpg" data-title="耐腐蚀测试" data-desc="严格的耐腐蚀性能验证">
+                            <img src="/assets/images/factory/testing/corrosion-test.jpg" alt="耐腐蚀测试" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="gallery-item-title">耐腐蚀测试</h3>
+                                <p class="gallery-item-desc">严格的耐腐蚀性能验证</p>
+                            </div>
+                            <div class="gallery-zoom-icon">🔍</div>
+                        </div>
+                        
+                        <div class="gallery-item scroll-reveal delay-400" data-image="/assets/images/factory/testing/dimensional-inspection.jpg" data-title="尺寸检测" data-desc="高精度的尺寸测量">
+                            <img src="/assets/images/factory/testing/dimensional-inspection.jpg" alt="尺寸检测" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="gallery-item-title">尺寸检测</h3>
+                                <p class="gallery-item-desc">高精度的尺寸测量</p>
+                            </div>
+                            <div class="gallery-zoom-icon">🔍</div>
+                        </div>
+                        
+                        <div class="gallery-item scroll-reveal delay-500" data-image="/assets/images/factory/testing/surface-analysis.jpg" data-title="表面分析" data-desc="专业的表面质量检测">
+                            <img src="/assets/images/factory/testing/surface-analysis.jpg" alt="表面分析" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="gallery-item-title">表面分析</h3>
+                                <p class="gallery-item-desc">专业的表面质量检测</p>
+                            </div>
+                            <div class="gallery-zoom-icon">🔍</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Office Environment -->
+            <section class="gallery-section category-content" id="office">
+                <div class="container">
+                    <div class="gallery-header">
+                        <h2 class="gallery-title scroll-reveal">办公环境</h2>
+                        <p class="gallery-description scroll-reveal">现代化的办公设施，为团队提供舒适的工作环境</p>
+                    </div>
+                    
+                    <div class="gallery-grid" id="officeGallery">
+                        <div class="gallery-item scroll-reveal" data-image="/assets/images/factory/office/office-exterior.jpg" data-title="办公楼外观" data-desc="现代化的办公楼建筑">
+                            <img src="/assets/images/factory/office/office-exterior.jpg" alt="办公楼外观" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="gallery-item-title">办公楼外观</h3>
+                                <p class="gallery-item-desc">现代化的办公楼建筑</p>
+                            </div>
+                            <div class="gallery-zoom-icon">🔍</div>
+                        </div>
+                        
+                        <div class="gallery-item scroll-reveal delay-100" data-image="/assets/images/factory/office/reception-area.jpg" data-title="接待大厅" data-desc="宽敞明亮的接待区域">
+                            <img src="/assets/images/factory/office/reception-area.jpg" alt="接待大厅" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="gallery-item-title">接待大厅</h3>
+                                <p class="gallery-item-desc">宽敞明亮的接待区域</p>
+                            </div>
+                            <div class="gallery-zoom-icon">🔍</div>
+                        </div>
+                        
+                        <div class="gallery-item scroll-reveal delay-200" data-image="/assets/images/factory/office/meeting-room.jpg" data-title="会议室" data-desc="配备现代化设施的会议空间">
+                            <img src="/assets/images/factory/office/meeting-room.jpg" alt="会议室" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="gallery-item-title">会议室</h3>
+                                <p class="gallery-item-desc">配备现代化设施的会议空间</p>
+                            </div>
+                            <div class="gallery-zoom-icon">🔍</div>
+                        </div>
+                        
+                        <div class="gallery-item scroll-reveal delay-300" data-image="/assets/images/factory/office/design-department.jpg" data-title="设计部门" data-desc="专业的产品设计工作区">
+                            <img src="/assets/images/factory/office/design-department.jpg" alt="设计部门" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="gallery-item-title">设计部门</h3>
+                                <p class="gallery-item-desc">专业的产品设计工作区</p>
+                            </div>
+                            <div class="gallery-zoom-icon">🔍</div>
+                        </div>
+                        
+                        <div class="gallery-item scroll-reveal delay-400" data-image="/assets/images/factory/office/showroom.jpg" data-title="产品展厅" data-desc="精美的产品展示空间">
+                            <img src="/assets/images/factory/office/showroom.jpg" alt="产品展厅" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="gallery-item-title">产品展厅</h3>
+                                <p class="gallery-item-desc">精美的产品展示空间</p>
+                            </div>
+                            <div class="gallery-zoom-icon">🔍</div>
+                        </div>
+                        
+                        <div class="gallery-item scroll-reveal delay-500" data-image="/assets/images/factory/office/break-area.jpg" data-title="休息区" data-desc="舒适的员工休息空间">
+                            <img src="/assets/images/factory/office/break-area.jpg" alt="休息区" loading="lazy">
+                            <div class="gallery-overlay">
+                                <h3 class="gallery-item-title">休息区</h3>
+                                <p class="gallery-item-desc">舒适的员工休息空间</p>
+                            </div>
+                            <div class="gallery-zoom-icon">🔍</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <!-- Production Process -->
+        <section class="process-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="scroll-reveal">生产流程</h2>
+                    <p class="scroll-reveal">从原料到成品，每一步都严格把控质量</p>
+                </div>
+                
+                <div class="process-grid">
+                    <div class="process-step scroll-reveal">
+                        <div class="process-number">1</div>
+                        <h3 class="process-title">原料检验</h3>
+                        <p class="process-desc">严格的原材料质量检验，确保源头品质控制</p>
+                    </div>
+                    
+                    <div class="process-step scroll-reveal delay-100">
+                        <div class="process-number">2</div>
+                        <h3 class="process-title">开卷分条</h3>
+                        <p class="process-desc">高精度开卷设备，保证尺寸精准无误</p>
+                    </div>
+                    
+                    <div class="process-step scroll-reveal delay-200">
+                        <div class="process-number">3</div>
+                        <h3 class="process-title">表面处理</h3>
+                        <p class="process-desc">多种表面处理工艺，满足不同应用需求</p>
+                    </div>
+                    
+                    <div class="process-step scroll-reveal delay-300">
+                        <div class="process-number">4</div>
+                        <h3 class="process-title">彩涂加工</h3>
+                        <p class="process-desc">整卷彩涂技术，实现无色差高品质</p>
+                    </div>
+                    
+                    <div class="process-step scroll-reveal delay-400">
+                        <div class="process-number">5</div>
+                        <h3 class="process-title">质量检测</h3>
+                        <p class="process-desc">全方位质量检测，确保产品合格率</p>
+                    </div>
+                    
+                    <div class="process-step scroll-reveal delay-500">
+                        <div class="process-number">6</div>
+                        <h3 class="process-title">包装出货</h3>
+                        <p class="process-desc">专业防护包装，保障运输安全</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Factory Statistics -->
+        <section class="stats-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="scroll-reveal" style="color: white;">工厂实力</h2>
+                    <p class="scroll-reveal" style="color: rgba(255,255,255,0.9);">用数据见证我们的专业实力</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card scroll-reveal">
+                        <div class="stat-icon">🏭</div>
+                        <div class="stat-number" data-count="4000">0</div>
+                        <div class="stat-label">平方米厂房面积</div>
+                    </div>
+                    
+                    <div class="stat-card scroll-reveal delay-100">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-number" data-count="50">0</div>
+                        <div class="stat-label">专业技术人员</div>
+                    </div>
+                    
+                    <div class="stat-card scroll-reveal delay-200">
+                        <div class="stat-icon">⚡</div>
+                        <div class="stat-number" data-count="5000">0</div>
+                        <div class="stat-label">吨年产能</div>
+                    </div>
+                    
+                    <div class="stat-card scroll-reveal delay-300">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-number" data-count="99.5">0</div>
+                        <div class="stat-label">%产品合格率</div>
+                    </div>
+                    
+                    <div class="stat-card scroll-reveal delay-400">
+                        <div class="stat-icon">🚛</div>
+                        <div class="stat-number" data-count="500">0</div>
+                        <div class="stat-label">+合作客户</div>
+                    </div>
+                    
+                    <div class="stat-card scroll-reveal delay-500">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-number" data-count="15">0</div>
+                        <div class="stat-label">年行业经验</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <span class="lightbox-close" id="lightboxClose">&times;</span>
+            <span class="lightbox-nav lightbox-prev" id="lightboxPrev">❮</span>
+            <span class="lightbox-nav lightbox-next" id="lightboxNext">❯</span>
+            <img id="lightboxImg" src="" alt="">
+            <div class="lightbox-info">
+                <div class="lightbox-title" id="lightboxTitle"></div>
+                <div class="lightbox-desc" id="lightboxDesc"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>关于彩途</h4>
+                    <p>佛山彩途金属有限公司专注于不锈钢材料的生产与销售，为客户提供高品质的装饰建材解决方案。</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="/about-new.html">关于我们</a></li>
+                        <li><a href="/products-new.html">产品中心</a></li>
+                        <li><a href="/media.html">媒体中心</a></li>
+                        <li><a href="/factory-new.html">工厂实景</a></li>
+                        <li><a href="/contact.html">联系我们</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>产品系列</h4>
+                    <ul>
+                        <li><a href="/products-new.html#coils">不锈钢卷板</a></li>
+                        <li><a href="/products-new.html#colored">彩色不锈钢板</a></li>
+                        <li><a href="/products-new.html#textured">压花板系列</a></li>
+                        <li><a href="/products-new.html#products">不锈钢制品</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>联系信息</h4>
+                    <p>地址：广东省佛山市顺德区陈村镇广隆工业十四路4号12A</p>
+                    <p>电话：<a href="tel:+8615918106567">+86 15918106567</a> 彭小姐</p>
+                    <p>电话：<a href="tel:+8613802686508">+86 13802686508</a> 戴先生</p>
+                    <p>邮箱：<a href="mailto:35291430@qq.com">35291430@qq.com</a></p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 佛山彩途金属有限公司 版权所有</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Back to Top Button -->
+    <button class="back-to-top" aria-label="返回顶部">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 19V5M5 12l7-7 7 7"/>
+        </svg>
+    </button>
+    
+    <!-- Scripts -->
+    <script src="/assets/js/language-switcher.js"></script>
+    <script src="/assets/js/main.js"></script>
+    
+    <script>
+        // =============================
+        // 工厂实景页面专用JavaScript
+        // =============================
+        
+        class FactoryGallery {
+            constructor() {
+                this.currentImages = [];
+                this.currentIndex = 0;
+                this.currentCategory = 'storage';
+                this.isLightboxOpen = false;
+                
+                this.init();
+            }
+            
+            init() {
+                this.setupCategoryTabs();
+                this.setupLightbox();
+                this.setupScrollAnimations();
+                this.animateCounters();
+                this.setupLazyLoading();
+                this.setupKeyboardNavigation();
+            }
+            
+            // 分类选项卡功能
+            setupCategoryTabs() {
+                const tabs = document.querySelectorAll('.category-tab');
+                const contents = document.querySelectorAll('.category-content');
+                
+                tabs.forEach(tab => {
+                    tab.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        
+                        const category = tab.dataset.category;
+                        
+                        // 更新选项卡状态
+                        tabs.forEach(t => t.classList.remove('active'));
+                        tab.classList.add('active');
+                        
+                        // 显示对应内容
+                        contents.forEach(content => {
+                            content.classList.remove('active');
+                            if (content.id === category) {
+                                content.classList.add('active');
+                                // 触发滚动动画
+                                this.revealElements(content);
+                            }
+                        });
+                        
+                        this.currentCategory = category;
+                        this.updateCurrentImages();
+                        
+                        // 平滑滚动到内容区域
+                        const targetSection = document.getElementById(category);
+                        if (targetSection) {
+                            targetSection.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }
+                    });
+                });
+                
+                // 初始化当前图片数组
+                this.updateCurrentImages();
+            }
+            
+            // 更新当前分类的图片
+            updateCurrentImages() {
+                const activeContent = document.querySelector('.category-content.active');
+                if (activeContent) {
+                    this.currentImages = Array.from(
+                        activeContent.querySelectorAll('.gallery-item')
+                    ).map(item => ({
+                        src: item.dataset.image,
+                        title: item.dataset.title,
+                        desc: item.dataset.desc
+                    }));
+                }
+            }
+            
+            // Lightbox功能
+            setupLightbox() {
+                const lightbox = document.getElementById('lightbox');
+                const lightboxImg = document.getElementById('lightboxImg');
+                const lightboxTitle = document.getElementById('lightboxTitle');
+                const lightboxDesc = document.getElementById('lightboxDesc');
+                const closeBtn = document.getElementById('lightboxClose');
+                const prevBtn = document.getElementById('lightboxPrev');
+                const nextBtn = document.getElementById('lightboxNext');
+                
+                // 点击图片打开lightbox
+                document.addEventListener('click', (e) => {
+                    const galleryItem = e.target.closest('.gallery-item');
+                    if (galleryItem) {
+                        e.preventDefault();
+                        this.openLightbox(galleryItem);
+                    }
+                });
+                
+                // 关闭lightbox
+                closeBtn.addEventListener('click', () => this.closeLightbox());
+                lightbox.addEventListener('click', (e) => {
+                    if (e.target === lightbox) {
+                        this.closeLightbox();
+                    }
+                });
+                
+                // 导航按钮
+                prevBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    this.prevImage();
+                });
+                
+                nextBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    this.nextImage();
+                });
+            }
+            
+            openLightbox(galleryItem) {
+                const src = galleryItem.dataset.image;
+                const title = galleryItem.dataset.title;
+                const desc = galleryItem.dataset.desc;
+                
+                // 找到当前图片在数组中的索引
+                this.currentIndex = this.currentImages.findIndex(img => img.src === src);
+                
+                this.showLightboxImage(src, title, desc);
+                
+                const lightbox = document.getElementById('lightbox');
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                this.isLightboxOpen = true;
+            }
+            
+            closeLightbox() {
+                const lightbox = document.getElementById('lightbox');
+                lightbox.classList.remove('active');
+                document.body.style.overflow = 'auto';
+                this.isLightboxOpen = false;
+            }
+            
+            showLightboxImage(src, title, desc) {
+                const lightboxImg = document.getElementById('lightboxImg');
+                const lightboxTitle = document.getElementById('lightboxTitle');
+                const lightboxDesc = document.getElementById('lightboxDesc');
+                
+                lightboxImg.src = src;
+                lightboxImg.alt = title;
+                lightboxTitle.textContent = title;
+                lightboxDesc.textContent = desc;
+            }
+            
+            prevImage() {
+                if (this.currentImages.length > 0) {
+                    this.currentIndex = (this.currentIndex - 1 + this.currentImages.length) % this.currentImages.length;
+                    const img = this.currentImages[this.currentIndex];
+                    this.showLightboxImage(img.src, img.title, img.desc);
+                }
+            }
+            
+            nextImage() {
+                if (this.currentImages.length > 0) {
+                    this.currentIndex = (this.currentIndex + 1) % this.currentImages.length;
+                    const img = this.currentImages[this.currentIndex];
+                    this.showLightboxImage(img.src, img.title, img.desc);
+                }
+            }
+            
+            // 键盘导航
+            setupKeyboardNavigation() {
+                document.addEventListener('keydown', (e) => {
+                    if (!this.isLightboxOpen) return;
+                    
+                    switch(e.key) {
+                        case 'Escape':
+                            this.closeLightbox();
+                            break;
+                        case 'ArrowLeft':
+                            this.prevImage();
+                            break;
+                        case 'ArrowRight':
+                            this.nextImage();
+                            break;
+                    }
+                });
+            }
+            
+            // 滚动动画
+            setupScrollAnimations() {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('revealed');
+                        }
+                    });
+                }, {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                });
+                
+                // 观察所有需要动画的元素
+                document.querySelectorAll('.scroll-reveal').forEach(el => {
+                    observer.observe(el);
+                });
+            }
+            
+            // 手动触发元素显示
+            revealElements(container) {
+                const elements = container.querySelectorAll('.scroll-reveal');
+                elements.forEach((el, index) => {
+                    setTimeout(() => {
+                        el.classList.add('revealed');
+                    }, index * 100);
+                });
+            }
+            
+            // 数字动画
+            animateCounters() {
+                const animateCounter = (element, target, duration = 2000) => {
+                    const start = 0;
+                    const increment = target / (duration / 16);
+                    let current = start;
+                    
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            element.textContent = target;
+                            clearInterval(timer);
+                        } else {
+                            element.textContent = Math.floor(current);
+                        }
+                    }, 16);
+                };
+                
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const target = parseInt(entry.target.dataset.count);
+                            animateCounter(entry.target, target);
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                });
+                
+                document.querySelectorAll('[data-count]').forEach(el => {
+                    observer.observe(el);
+                });
+            }
+            
+            // 懒加载
+            setupLazyLoading() {
+                const imageObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const img = entry.target;
+                            const galleryItem = img.closest('.gallery-item');
+                            
+                            // 添加加载状态
+                            galleryItem.classList.add('loading');
+                            
+                            img.addEventListener('load', () => {
+                                galleryItem.classList.remove('loading');
+                                img.style.opacity = 1;
+                            });
+                            
+                            img.addEventListener('error', () => {
+                                galleryItem.classList.remove('loading');
+                                // 显示错误占位图
+                                img.src = '/assets/images/common/image-placeholder.jpg';
+                            });
+                            
+                            imageObserver.unobserve(img);
+                        }
+                    });
+                });
+                
+                // 观察所有懒加载图片
+                document.querySelectorAll('img[loading="lazy"]').forEach(img => {
+                    imageObserver.observe(img);
+                });
+            }
+        }
+        
+        // 平滑滚动指示器
+        function setupScrollIndicator() {
+            const scrollIndicator = document.querySelector('.scroll-indicator');
+            if (scrollIndicator) {
+                scrollIndicator.addEventListener('click', () => {
+                    const categoryNav = document.getElementById('categoryNav');
+                    categoryNav.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            }
+        }
+        
+        // 粘性导航高亮
+        function setupStickyNavHighlight() {
+            const categoryNav = document.getElementById('categoryNav');
+            const observer = new IntersectionObserver(
+                ([entry]) => {
+                    if (entry.isIntersecting) {
+                        categoryNav.style.boxShadow = 'var(--shadow-md)';
+                    } else {
+                        categoryNav.style.boxShadow = 'var(--shadow-lg)';
+                    }
+                },
+                { threshold: 1 }
+            );
+            
+            observer.observe(document.getElementById('hero'));
+        }
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            new FactoryGallery();
+            setupScrollIndicator();
+            setupStickyNavHighlight();
+            
+            // 页面加载动画
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+        
+        // 性能优化：防抖滚动事件
+        let ticking = false;
+        function updateOnScroll() {
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    // 在这里添加需要在滚动时执行的代码
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }
+        
+        window.addEventListener('scroll', updateOnScroll);
+        
+        // 预加载关键图片
+        function preloadImages() {
+            const criticalImages = [
+                '/assets/images/factory/storage/warehouse-overview.jpg',
+                '/assets/images/factory/production/production-line.jpg',
+                '/assets/images/factory/testing/lab-overview.jpg',
+                '/assets/images/factory/office/office-exterior.jpg'
+            ];
+            
+            criticalImages.forEach(src => {
+                const img = new Image();
+                img.src = src;
+            });
+        }
+        
+        // 页面可见性API优化
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                // 页面隐藏时暂停动画
+                document.body.style.animationPlayState = 'paused';
+            } else {
+                // 页面显示时恢复动画
+                document.body.style.animationPlayState = 'running';
+                preloadImages();
+            }
+        });
+    </script>
+</body>
+</html>
