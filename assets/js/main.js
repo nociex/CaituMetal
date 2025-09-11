@@ -30,6 +30,7 @@ if (document.readyState === 'loading') {
 // 移动端导航菜单功能
 const MobileNav = {
     init() {
+        // 缓存DOM元素提升性能
         this.hamburger = document.querySelector('.hamburger-menu');
         this.navMenu = document.querySelector('.nav-menu');
         this.navLinks = document.querySelectorAll('.nav-link');
@@ -186,15 +187,23 @@ const FormValidation = {
                 
                 if (this.validateForm(form)) {
                     // 表单验证通过，可以提交
-                    console.log('Form is valid, ready to submit');
                     // 这里可以添加实际的表单提交逻辑
                 }
             });
             
-            // 实时验证
+            // 实时验证 - 添加防抖优化性能
             const inputs = form.querySelectorAll('input, textarea');
             inputs.forEach(input => {
+                let debounceTimer;
+                input.addEventListener('input', () => {
+                    clearTimeout(debounceTimer);
+                    debounceTimer = setTimeout(() => {
+                        this.validateField(input);
+                    }, 300); // 300ms防抖
+                });
+                
                 input.addEventListener('blur', () => {
+                    clearTimeout(debounceTimer);
                     this.validateField(input);
                 });
             });
@@ -274,6 +283,7 @@ const Carousel = {
         
         this.currentSlide = 0;
         this.autoPlayInterval = null;
+        this.isTransitioning = false; // 防止快速点击
         
         this.bindEvents();
         this.startAutoPlay();
@@ -318,6 +328,10 @@ const Carousel = {
     },
     
     goToSlide(index) {
+        // 防止快速点击导致的动画冲突
+        if (this.isTransitioning) return;
+        this.isTransitioning = true;
+        
         // 处理边界
         if (index < 0) {
             index = this.slides.length - 1;
@@ -338,6 +352,11 @@ const Carousel = {
         }
         
         this.currentSlide = index;
+        
+        // 重置转换状态
+        setTimeout(() => {
+            this.isTransitioning = false;
+        }, 300);
     },
     
     startAutoPlay() {
@@ -396,7 +415,7 @@ const PerformanceMonitor = {
             const lcpObserver = new PerformanceObserver((entryList) => {
                 const entries = entryList.getEntries();
                 const lastEntry = entries[entries.length - 1];
-                console.log('LCP:', lastEntry.renderTime || lastEntry.loadTime);
+                // LCP metric collected for performance monitoring
             });
             
             lcpObserver.observe({ entryTypes: ['largest-contentful-paint'] });
@@ -404,19 +423,46 @@ const PerformanceMonitor = {
     }
 };
 
-// 初始化所有功能
+// 初始化所有功能 - 性能优化版本
 document.addEventListener('DOMContentLoaded', () => {
-    MobileNav.init();
-    SmoothScroll.init();
-    BackToTop.init();
-    LazyLoad.init();
-    FormValidation.init();
-    Carousel.init();
-    AnimationManager.init();
+    const startTime = performance.now();
     
-    // 仅在开发环境启用性能监控
-    if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-        PerformanceMonitor.init();
+    // 高优先级：立即初始化关键功能
+    MobileNav.init();
+    LazyLoad.init();
+    Carousel.init();
+    
+    // 中优先级：延迟初始化非关键功能
+    if ('requestIdleCallback' in window) {
+        requestIdleCallback(() => {
+            SmoothScroll.init();
+            BackToTop.init();
+            FormValidation.init();
+            AnimationManager.init();
+            
+            // 仅在开发环境启用性能监控
+            if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+                PerformanceMonitor.init();
+                
+                // 记录初始化性能
+                const endTime = performance.now();
+                if (endTime - startTime > 100) {
+                    console.warn(`页面初始化耗时 ${Math.round(endTime - startTime)}ms`);
+                }
+            }
+        });
+    } else {
+        // 降级处理 - 对不支持requestIdleCallback的浏览器
+        setTimeout(() => {
+            SmoothScroll.init();
+            BackToTop.init();
+            FormValidation.init();
+            AnimationManager.init();
+            
+            if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+                PerformanceMonitor.init();
+            }
+        }, 0);
     }
 });
 

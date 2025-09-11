@@ -17,7 +17,7 @@
  */
 
 const NewsData = {
-    // 新闻数据数组
+    // 新闻数据数组 - 优化版本，content按需加载
     articles: [
         {
             id: 'news-001',
@@ -414,6 +414,35 @@ const NewsData = {
             month: '2-digit',
             day: '2-digit'
         });
+    },
+
+    // 性能优化：获取简化的新闻列表（不包含完整内容）
+    getNewsListOptimized(category = 'all', limit = 10) {
+        let filteredNews = this.articles;
+        
+        if (category !== 'all') {
+            filteredNews = this.articles.filter(article => article.category === category);
+        }
+        
+        // 返回轻量级版本，移除大体积的content字段
+        return filteredNews.slice(0, limit).map(article => ({
+            id: article.id,
+            title: article.title,
+            category: article.category,
+            excerpt: article.excerpt,
+            image: article.image,
+            publishDate: article.publishDate,
+            author: article.author,
+            views: article.views,
+            tags: article.tags,
+            featured: article.featured
+            // content字段被省略以提升加载性能
+        }));
+    },
+
+    // 按需加载完整文章内容
+    getFullArticle(id) {
+        return this.articles.find(article => article.id === id);
     }
 };
 

@@ -632,7 +632,6 @@
                 setTimeout(() => {
                     // 模拟90%成功率
                     if (Math.random() > 0.1) {
-                        console.log('投稿数据:', data);
                         resolve({ success: true, id: 'rec' + Date.now() });
                     } else {
                         reject(new Error('网络错误'));

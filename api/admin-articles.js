@@ -445,7 +445,6 @@ async function triggerPublishWorkflow(recordId, articleData) {
             throw new Error(`GitHub API错误: ${response.status}`);
         }
         
-        console.log('发布工作流已触发');
     } catch (error) {
         console.error('触发发布工作流失败:', error);
     }
@@ -454,7 +453,6 @@ async function triggerPublishWorkflow(recordId, articleData) {
 // 发送邮件（需要集成具体的邮件服务）
 async function sendEmail({ to, subject, html }) {
     // 这里可以集成SendGrid、Mailgun、腾讯云邮件等服务
-    console.log('发送邮件:', { to, subject });
     
     // 示例：使用SendGrid
     /*

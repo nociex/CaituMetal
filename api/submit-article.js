@@ -173,7 +173,6 @@ async function sendNotificationEmail({ title, authorName, authorEmail, category,
         };
         
         // 实际发送邮件的逻辑
-        console.log('应该发送邮件:', emailData);
         
     } catch (error) {
         console.error('邮件发送失败:', error);
