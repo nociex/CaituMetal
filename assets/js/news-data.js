@@ -305,9 +305,9 @@ const NewsData = {
     // 分类配置
     categories: {
         all: { name: '全部', color: '#013D8D' },
-        company: { name: '公司新闻', color: '#0250B8' },
+        company: { name: '企业资讯', color: '#0250B8' },
         industry: { name: '行业动态', color: '#FFB800' },
-        tech: { name: '技术文章', color: '#E74C3C' }
+        tech: { name: '问题与解答', color: '#E74C3C' }
     },
 
     // 分页配置

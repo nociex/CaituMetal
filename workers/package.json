@@ -1,0 +1,56 @@
+{
+  "name": "caitu-metal-workers",
+  "version": "1.0.0",
+  "description": "佛山彩途金属有限公司 Cloudflare Workers API - 老梁出品，质量保证！",
+  "main": "src/index.ts",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "deploy:prod": "wrangler deploy --env production",
+    "deploy:dev": "wrangler deploy --env development",
+    "build": "tsc",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint src/**/*.ts",
+    "test": "vitest",
+    "test:watch": "vitest --watch",
+    "db:create": "wrangler d1 create caitu-metal-prod",
+    "db:create:dev": "wrangler d1 create caitu-metal-dev",
+    "db:migrate": "wrangler d1 migrations apply caitu-metal-prod --env production",
+    "db:migrate:dev": "wrangler d1 migrations apply caitu-metal-dev --env development",
+    "db:migrate:local": "wrangler d1 migrations apply caitu-metal-dev --local",
+    "db:shell": "wrangler d1 execute caitu-metal-prod --command",
+    "db:shell:dev": "wrangler d1 execute caitu-metal-dev --command",
+    "kv:create": "wrangler kv:namespace create CACHE_KV && wrangler kv:namespace create RATE_LIMIT_KV",
+    "kv:list": "wrangler kv:key list --namespace-id=your-kv-namespace-id",
+    "logs": "wrangler tail",
+    "logs:prod": "wrangler tail --env production"
+  },
+  "keywords": [
+    "cloudflare",
+    "workers",
+    "stainless-steel",
+    "api",
+    "typescript"
+  ],
+  "author": "老梁 (彩途金属技术团队)",
+  "license": "MIT",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20240909.0",
+    "@types/node": "^20.16.5",
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "eslint": "^8.57.0",
+    "typescript": "^5.5.4",
+    "vitest": "^2.0.5",
+    "wrangler": "^3.73.0"
+  },
+  "dependencies": {
+    "itty-router": "^5.0.18",
+    "nanoid": "^5.0.7",
+    "zod": "^3.23.8"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

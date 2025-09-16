@@ -38,7 +38,7 @@
     <link rel="stylesheet" href="/assets/css/print.css" media="print">
     
     <!-- Preload Critical Resources -->
-    <link rel="preload" href="/assets/js/language-switcher.js" as="script">
+    <link rel="preload" href="/assets/js/lang.js?v=1.0" as="script">
     <link rel="preload" href="/assets/images/common/logo-color.png" as="image">
     <link rel="preload" href="/assets/css/style.css" as="style">
 </head>
@@ -63,12 +63,12 @@
                 </button>
                 
                 <ul class="nav-menu" id="nav-menu" aria-hidden="false">
-                    <li><a href="/" class="nav-link active">首页</a></li>
-                    <li><a href="/about.html" class="nav-link">关于我们</a></li>
-                    <li><a href="/products.html" class="nav-link">产品中心</a></li>
-                    <li><a href="/media.html" class="nav-link">媒体中心</a></li>
-                    <li><a href="/factory.html" class="nav-link">工厂实景</a></li>
-                    <li><a href="/contact.html" class="nav-link">联系我们</a></li>
+                    <li><a href="/" class="nav-link active" data-i18n="nav.home">首页</a></li>
+                    <li><a href="/about.html" class="nav-link" data-i18n="nav.about">关于我们</a></li>
+                    <li><a href="/products.html" class="nav-link" data-i18n="nav.products">产品中心</a></li>
+                    <li><a href="/news.html" class="nav-link" data-i18n="nav.news">媒体中心</a></li>
+                    <li><a href="/factory.html" class="nav-link" data-i18n="nav.factory">工厂实景</a></li>
+                    <li><a href="/contact.html" class="nav-link" data-i18n="nav.contact">联系我们</a></li>
                     
                     <!-- Language Switcher -->
                     <li class="language-switcher">
@@ -105,12 +105,21 @@
                 </div>
             </div>
             <div class="container hero-content">
-                <h1 class="fade-in" style="font-size: 3rem; margin-bottom: 1rem;">品质定制 高端之选</h1>
-                <p class="hero-subtitle fade-in" style="font-size: 1.5rem; margin-bottom: 2rem;">行者无疆，精彩在途</p>
-                <p class="hero-subtitle fade-in">专业不锈钢材料供应商 · 高档装饰建材品牌</p>
+                <!-- 中文内容 -->
+                <div data-lang="zh">
+                    <h1 class="fade-in" style="font-size: 3rem; margin-bottom: 1rem;">品质定制 高端之选</h1>
+                    <p class="hero-subtitle fade-in" style="font-size: 1.5rem; margin-bottom: 2rem;">行者无疆，精彩在途</p>
+                    <p class="hero-subtitle fade-in">专业不锈钢材料供应商 · 高档装饰建材品牌</p>
+                </div>
+                <!-- 英文内容 -->
+                <div data-lang="en" style="display: none;">
+                    <h1 class="fade-in" style="font-size: 3rem; margin-bottom: 1rem;">Quality Custom, Premium Choice</h1>
+                    <p class="hero-subtitle fade-in" style="font-size: 1.5rem; margin-bottom: 2rem;">Journey Without Limits, Excellence Along the Way</p>
+                    <p class="hero-subtitle fade-in">Professional Stainless Steel Supplier · Premium Decorative Building Materials Brand</p>
+                </div>
                 <div class="hero-buttons fade-in">
-                    <a href="/products.html" class="btn btn-primary">产品中心</a>
-                    <a href="/contact.html" class="btn btn-outline">联系我们</a>
+                    <a href="/products.html" class="btn btn-primary" data-i18n="nav.products">产品中心</a>
+                    <a href="/contact.html" class="btn btn-outline" data-i18n="nav.contact">联系我们</a>
                 </div>
             </div>
             <!-- Scroll Indicator -->
@@ -128,7 +137,8 @@
             <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.9);"></div>
             <div class="container" style="position: relative; z-index: 1;">
                 <div class="section-title">
-                    <h2>业务中心</h2>
+                    <h2 data-lang="zh">业务中心</h2>
+                    <h2 data-lang="en" style="display: none;">Business Center</h2>
                 </div>
                 <div class="business-grid">
                     <!-- 原卷系列 -->
@@ -136,7 +146,7 @@
                         <div class="business-icon">
                             <img src="/assets/images/home/icon-01-coil.png" alt="原卷系列">
                         </div>
-                        <h3>原卷系列</h3>
+                        <h3><span data-lang="zh">原卷系列</span><span data-lang="en" style="display: none;">Original Coil Series</span></h3>
                         <div class="business-content">
                             <p>钢种类型：200系、300系、400系</p>
                             <p>卷重范围：4-20T</p>
@@ -151,7 +161,7 @@
                         <div class="business-icon">
                             <img src="/assets/images/home/icon-02-color.png" alt="彩钢系列">
                         </div>
-                        <h3>彩钢系列</h3>
+                        <h3><span data-lang="zh">彩钢系列</span><span data-lang="en" style="display: none;">Color Steel Series</span></h3>
                         <div class="business-content">
                             <p>整卷真空镀，整卷彩涂</p>
                             <p>整卷拉丝、磨砂、压花、乱纹、喷砂、镜面等卷料定制加工</p>
@@ -165,7 +175,7 @@
                         <div class="business-icon">
                             <img src="/assets/images/home/icon-03-products.png" alt="不锈钢制品">
                         </div>
-                        <h3>不锈钢成品柜</h3>
+                        <h3><span data-lang="zh">不锈钢成品柜</span><span data-lang="en" style="display: none;">Stainless Steel Cabinets</span></h3>
                         <div class="business-content">
                             <p>专业柜体生产线，从源头材料把控，按图按样定制生产拼装型柜体</p>
                             <p>橱柜、衣柜、壁龛、展示柜等成品</p>
@@ -178,7 +188,7 @@
                         <div class="business-icon">
                             <img src="/assets/images/home/icon-04-screen.png" alt="不锈钢屏风">
                         </div>
-                        <h3>不锈钢制品</h3>
+                        <h3><span data-lang="zh">不锈钢制品</span><span data-lang="en" style="display: none;">Stainless Steel Products</span></h3>
                         <div class="business-content">
                             <p>不锈钢屏风、电梯门套成品板材等</p>
                             <p>高端定制，精工品质</p>
@@ -190,7 +200,7 @@
                         <div class="business-icon">
                             <img src="/assets/images/home/icon-05-online.png" alt="线上销售">
                         </div>
-                        <h3>线上销售</h3>
+                        <h3><span data-lang="zh">线上销售</span><span data-lang="en" style="display: none;">Online Sales</span></h3>
                         <div class="business-content">
                             <p>第三方不锈钢生态圈B2B平台</p>
                             <p>一站式服务</p>
@@ -411,25 +421,25 @@
                 <div class="news-grid">
                     <article class="news-card">
                         <div class="news-category">行业动态</div>
-                        <h3><a href="/media.html#news1">不锈钢行业迎来新发展机遇</a></h3>
+                        <h3><a href="/news.html#news1">不锈钢行业迎来新发展机遇</a></h3>
                         <p>随着国内制造业转型升级，高端不锈钢材料需求持续增长...</p>
                         <div class="news-date">2024-03-15</div>
                     </article>
                     <article class="news-card">
                         <div class="news-category">企业资讯</div>
-                        <h3><a href="/media.html#news2">彩途金属新产品发布会圆满成功</a></h3>
+                        <h3><a href="/news.html#news2">彩途金属新产品发布会圆满成功</a></h3>
                         <p>公司最新研发的抗菌不锈钢系列产品获得客户高度认可...</p>
                         <div class="news-date">2024-03-10</div>
                     </article>
                     <article class="news-card">
                         <div class="news-category">技术分享</div>
-                        <h3><a href="/media.html#news3">不锈钢表面处理工艺解析</a></h3>
+                        <h3><a href="/news.html#news3">不锈钢表面处理工艺解析</a></h3>
                         <p>详解各种不锈钢表面处理工艺的特点和应用场景...</p>
                         <div class="news-date">2024-03-05</div>
                     </article>
                 </div>
                 <div class="text-center mt-lg">
-                    <a href="/media.html" class="btn btn-primary">查看更多资讯</a>
+                    <a href="/news.html" class="btn btn-primary">查看更多资讯</a>
                 </div>
             </div>
         </section>
@@ -501,7 +511,7 @@
                                 <span style="color: #999; font-size: 0.875rem;">2024-03-15</span>
                             </div>
                             <p style="color: #666; line-height: 1.6;">近期不锈钢原材料价格波动对市场影响分析，以及我司的应对策略...</p>
-                            <a href="/media.html" style="color: var(--primary-color); text-decoration: none; font-size: 0.9rem;">阅读更多 →</a>
+                            <a href="/news.html" style="color: var(--primary-color); text-decoration: none; font-size: 0.9rem;">阅读更多 →</a>
                         </div>
                         
                         <div style="border-bottom: 1px solid #e0e0e0; padding-bottom: 1.5rem; margin-bottom: 1.5rem;">
@@ -510,7 +520,7 @@
                                 <span style="color: #999; font-size: 0.875rem;">2024-03-10</span>
                             </div>
                             <p style="color: #666; line-height: 1.6;">我司最新研发的抗菌不锈钢产品系列，采用先进的纳米抗菌技术...</p>
-                            <a href="/media.html" style="color: var(--primary-color); text-decoration: none; font-size: 0.9rem;">阅读更多 →</a>
+                            <a href="/news.html" style="color: var(--primary-color); text-decoration: none; font-size: 0.9rem;">阅读更多 →</a>
                         </div>
                         
                         <div style="border-bottom: 1px solid #e0e0e0; padding-bottom: 1.5rem; margin-bottom: 1.5rem;">
@@ -519,11 +529,11 @@
                                 <span style="color: #999; font-size: 0.875rem;">2024-03-05</span>
                             </div>
                             <p style="color: #666; line-height: 1.6;">我司携最新产品亮相2024广州国际建材展览会，展位号A3-15...</p>
-                            <a href="/media.html" style="color: var(--primary-color); text-decoration: none; font-size: 0.9rem;">阅读更多 →</a>
+                            <a href="/news.html" style="color: var(--primary-color); text-decoration: none; font-size: 0.9rem;">阅读更多 →</a>
                         </div>
                         
                         <div style="text-align: center; margin-top: 2rem;">
-                            <a href="/media.html" class="btn btn-primary">查看更多新闻</a>
+                            <a href="/news.html" class="btn btn-primary">查看更多新闻</a>
                         </div>
                     </div>
                 </div>
@@ -617,7 +627,7 @@
     </div>
     
     <!-- Scripts -->
-    <script src="/assets/js/language-switcher.js"></script>
+    <script src="/assets/js/lang.js?v=1.0"></script>
     <script src="/assets/js/main.js"></script>
     <script src="/assets/js/lazy-load.js"></script>
     

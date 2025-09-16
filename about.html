@@ -160,12 +160,12 @@
                 </button>
                 
                 <ul class="nav-menu">
-                    <li><a href="/" class="nav-link">首页</a></li>
-                    <li><a href="/about.html" class="nav-link active">关于我们</a></li>
-                    <li><a href="/products.html" class="nav-link">产品中心</a></li>
-                    <li><a href="/news.html" class="nav-link">新闻中心</a></li>
-                    <li><a href="/factory.html" class="nav-link">工厂实景</a></li>
-                    <li><a href="/contact.html" class="nav-link">联系我们</a></li>
+                    <li><a href="/" class="nav-link" data-i18n="nav.home">首页</a></li>
+                    <li><a href="/about.html" class="nav-link active" data-i18n="nav.about">关于我们</a></li>
+                    <li><a href="/products.html" class="nav-link" data-i18n="nav.products">产品中心</a></li>
+                    <li><a href="/news.html" class="nav-link" data-i18n="nav.news">媒体中心</a></li>
+                    <li><a href="/factory.html" class="nav-link" data-i18n="nav.factory">工厂实景</a></li>
+                    <li><a href="/contact.html" class="nav-link" data-i18n="nav.contact">联系我们</a></li>
                     
                     <li class="language-switcher">
                         <button class="lang-btn active" data-lang-switch="zh">中文</button>
@@ -181,8 +181,11 @@
         <!-- Hero Section -->
         <section class="hero" style="height: 400px; background: linear-gradient(135deg, #013D8D 0%, #0250B8 100%); display: flex; align-items: center; justify-content: center;">
             <div class="container text-center">
-                <h1 style="color: white; font-size: 48px; margin-bottom: 20px;" data-animate="fadeInDown">关于我们</h1>
-                <p style="color: white; font-size: 20px;" data-animate="fadeInUp" data-animate-delay="200">高端定制不锈钢，心直首选企业</p>
+                <h1 style="color: white; font-size: 48px; margin-bottom: 20px;" data-animate="fadeInDown" data-i18n="nav.about">关于我们</h1>
+                <p style="color: white; font-size: 20px;" data-animate="fadeInUp" data-animate-delay="200">
+                    <span data-lang="zh">高端定制不锈钢，心直首选企业</span>
+                    <span data-lang="en" style="display: none;">Premium Custom Stainless Steel, Your First Choice</span>
+                </p>
             </div>
         </section>
         
@@ -191,11 +194,26 @@
             <div class="container">
                 <!-- Tab Navigation -->
                 <div class="about-tabs">
-                    <button class="tab-btn active" data-tab="intro">公司介绍</button>
-                    <button class="tab-btn" data-tab="history">发展历程</button>
-                    <button class="tab-btn" data-tab="team">旗下公司</button>
-                    <button class="tab-btn" data-tab="culture">企业文化</button>
-                    <button class="tab-btn" data-tab="certifications">资质认证</button>
+                    <button class="tab-btn active" data-tab="intro">
+                        <span data-lang="zh">公司介绍</span>
+                        <span data-lang="en" style="display: none;">Company Introduction</span>
+                    </button>
+                    <button class="tab-btn" data-tab="history">
+                        <span data-lang="zh">发展历程</span>
+                        <span data-lang="en" style="display: none;">Development History</span>
+                    </button>
+                    <button class="tab-btn" data-tab="team">
+                        <span data-lang="zh">旗下公司</span>
+                        <span data-lang="en" style="display: none;">Subsidiaries</span>
+                    </button>
+                    <button class="tab-btn" data-tab="culture">
+                        <span data-lang="zh">企业文化</span>
+                        <span data-lang="en" style="display: none;">Corporate Culture</span>
+                    </button>
+                    <button class="tab-btn" data-tab="certifications">
+                        <span data-lang="zh">资质认证</span>
+                        <span data-lang="en" style="display: none;">Certifications</span>
+                    </button>
                 </div>
                 
                 <!-- Tab Contents -->
@@ -315,7 +333,8 @@
                                 <span style="color: white; font-size: 36px;">愿</span>
                             </div>
                             <h3 style="margin-bottom: 15px;">企业愿景</h3>
-                            <p>成为国际一流的不锈钢装饰材料供应商</p>
+                            <p>行者无疆，精彩在途。</p>
+                            <p>致力于成为全球知名的不锈钢材料品牌，为世界各地的客户提供优质的不锈钢产品和服务。</p>
                         </div>
                         
                         <div class="text-center hover-lift" style="padding: 40px; background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
@@ -323,7 +342,8 @@
                                 <span style="color: white; font-size: 36px;">使</span>
                             </div>
                             <h3 style="margin-bottom: 15px;">企业使命</h3>
-                            <p>为全球客户提供优质不锈钢材料解决方案</p>
+                            <p>品质铸就未来</p>
+                            <p>以优质的产品、专业的服务、创新的技术，为客户创造价值，为行业发展贡献力量。</p>
                         </div>
                         
                         <div class="text-center hover-lift" style="padding: 40px; background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
@@ -331,13 +351,16 @@
                                 <span style="color: white; font-size: 36px;">值</span>
                             </div>
                             <h3 style="margin-bottom: 15px;">核心价值观</h3>
-                            <p>品质第一、客户至上、创新发展、合作共赢</p>
+                            <p>诚信 · 创新 · 卓越</p>
                         </div>
                     </div>
                     
                     <div style="background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%); padding: 40px; border-radius: 12px;">
-                        <h3 style="text-align: center; margin-bottom: 30px;">经营理念</h3>
-                        <div class="grid grid-2" style="gap: 30px;">
+                        <h3 style="text-align: center; margin-bottom: 30px;">发展目标</h3>
+                        <div style="text-align: center;">
+                            <p style="font-size: 1.2rem; line-height: 1.8; color: #333;">诚信经营，创新发展，追求卓越品质，与客户共创美好未来。</p>
+                        </div>
+                        <div class="grid grid-2" style="gap: 30px; margin-top: 30px;">
                             <div>
                                 <h4 style="color: var(--primary-color); margin-bottom: 10px;">品质保证</h4>
                                 <p>严格的质量控制体系，产品合格率达99.9%以上</p>
@@ -411,8 +434,9 @@
                 </div>
                 <div>
                     <h4 style="margin-bottom: 20px;">联系方式</h4>
-                    <p style="color: #bdc3c7;">电话：139-2774-0021</p>
-                    <p style="color: #bdc3c7;">邮箱：info@caitumetal.com</p>
+                    <p style="color: #bdc3c7;">电话：<a href="tel:+8615918106567" style="color: #bdc3c7;">+86 15918106567</a> 彭小姐</p>
+                    <p style="color: #bdc3c7;">电话：<a href="tel:+8613802686508" style="color: #bdc3c7;">+86 13802686508</a> 戴先生</p>
+                    <p style="color: #bdc3c7;">邮箱：<a href="mailto:35291430@qq.com" style="color: #bdc3c7;">35291430@qq.com</a></p>
                 </div>
                 <div>
                     <h4 style="margin-bottom: 20px;">关注我们</h4>
@@ -427,7 +451,7 @@
     
     <!-- JavaScript -->
     <script src="/assets/js/main.js"></script>
-    <script src="/assets/js/language-switcher.js"></script>
+    <script src="/assets/js/lang.js?v=1.0"></script>
     <script>
         // 标签切换功能
         document.addEventListener('DOMContentLoaded', function() {

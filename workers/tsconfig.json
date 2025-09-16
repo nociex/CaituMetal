@@ -1,0 +1,69 @@
+{
+  "compilerOptions": {
+    // 编译目标和模块
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    
+    // 输出配置
+    "outDir": "./dist",
+    "rootDir": "./src",
+    
+    // 严格模式
+    "strict": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitReturns": true,
+    "noImplicitOverride": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noUncheckedIndexedAccess": true,
+    
+    // 类型检查
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    
+    // 解析配置
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    
+    // 路径映射
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@/types": ["src/types/index.ts"],
+      "@/utils/*": ["src/utils/*"],
+      "@/middleware/*": ["src/middleware/*"],
+      "@/routes/*": ["src/routes/*"]
+    },
+    
+    // 生成配置
+    "declaration": false,
+    "sourceMap": false,
+    "removeComments": true,
+    
+    // JSX (如果需要)
+    "jsx": "preserve",
+    
+    // 兼容性
+    "allowJs": false,
+    
+    // 其他
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.d.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "**/*.test.ts",
+    "**/*.spec.ts"
+  ],
+  "ts-node": {
+    "esm": true
+  }
+}

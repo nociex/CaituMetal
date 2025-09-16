@@ -1,0 +1,99 @@
+# Cloudflare Workers 配置文件
+# 老梁出品，配置精准到位！
+
+name = "caitu-metal-api"
+compatibility_date = "2024-09-11"
+compatibility_flags = ["nodejs_compat"]
+
+# 入口文件
+main = "src/index.ts"
+
+# 环境变量（生产环境）
+[env.production]
+name = "caitu-metal-api-prod"
+routes = [
+  { pattern = "caitumetal.com/api/*", zone_name = "caitumetal.com" },
+  { pattern = "www.caitumetal.com/api/*", zone_name = "caitumetal.com" }
+]
+
+# 环境变量（开发环境）
+[env.development]
+name = "caitu-metal-api-dev"
+routes = [
+  { pattern = "dev.caitumetal.com/api/*", zone_name = "caitumetal.com" }
+]
+
+# D1 数据库绑定
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "caitu-metal-prod"
+database_id = "your-production-database-id-here"
+
+[[env.development.d1_databases]]
+binding = "DB"
+database_name = "caitu-metal-dev"
+database_id = "your-development-database-id-here"
+
+# KV 存储绑定（用于缓存和速率限制）
+[[env.production.kv_namespaces]]
+binding = "CACHE_KV"
+id = "your-production-cache-kv-id-here"
+preview_id = "your-production-cache-kv-preview-id-here"
+
+[[env.production.kv_namespaces]]
+binding = "RATE_LIMIT_KV"
+id = "your-production-rate-limit-kv-id-here"
+preview_id = "your-production-rate-limit-kv-preview-id-here"
+
+[[env.development.kv_namespaces]]
+binding = "CACHE_KV"
+id = "your-development-cache-kv-id-here"
+preview_id = "your-development-cache-kv-preview-id-here"
+
+[[env.development.kv_namespaces]]
+binding = "RATE_LIMIT_KV"
+id = "your-development-rate-limit-kv-id-here"
+preview_id = "your-development-rate-limit-kv-preview-id-here"
+
+# 环境变量
+[env.production.vars]
+NODE_ENV = "production"
+SITE_NAME = "佛山彩途金属有限公司"
+FRONTEND_URL = "https://www.caitumetal.com"
+FROM_EMAIL = "noreply@caitumetal.com"
+ADMIN_EMAIL = "admin@caitumetal.com"
+MAIL_SERVICE = "log"  # 暂时使用日志模式，不需要配置邮件服务
+# 以后需要发送邮件时，改为 "resend" 或 "sendgrid"
+# RESEND_API_KEY = "在Cloudflare Dashboard中设置"
+# SENDGRID_API_KEY = "在Cloudflare Dashboard中设置"
+# JWT_SECRET = "在Cloudflare Dashboard中设置"
+# ADMIN_TOKEN = "在Cloudflare Dashboard中设置"
+
+[env.development.vars]
+NODE_ENV = "development"
+SITE_NAME = "佛山彩途金属有限公司（开发环境）"
+FRONTEND_URL = "https://dev.caitumetal.com"
+FROM_EMAIL = "dev@caitumetal.com"
+ADMIN_EMAIL = "dev@caitumetal.com"
+MAIL_SERVICE = "log"  # 开发环境使用日志模式
+# JWT_SECRET = "在Cloudflare Dashboard中设置"
+# ADMIN_TOKEN = "在Cloudflare Dashboard中设置"
+
+# 定时任务（可选）
+[[env.production.triggers]]
+# 每天凌晨2点清理过期数据
+crons = ["0 2 * * *"]
+
+[[env.production.triggers]]
+# 每周一早上8点生成周报
+crons = ["0 8 * * 1"]
+
+# 构建配置
+[build]
+command = "npm run build"
+cwd = "workers"
+
+# TypeScript 配置
+[tsconfig]
+compilerOptions.moduleResolution = "bundler"
+compilerOptions.allowSyntheticDefaultImports = true

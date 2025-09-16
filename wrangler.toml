@@ -1,0 +1,74 @@
+#:schema node_modules/wrangler/config-schema.json
+name = "caitu-metal-api"
+main = "workers/src/index.ts"
+compatibility_date = "2024-09-11"
+compatibility_flags = ["nodejs_compat"]
+
+# Workers configuration
+[env.production]
+name = "caitu-metal-api"
+workers_dev = false
+route = { pattern = "api.caitu-metal.com/*", zone_name = "caitu-metal.com" }
+
+[env.staging]
+name = "caitu-metal-api-staging"
+workers_dev = true
+
+# D1 Database configuration
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "caitu-metal-production"
+database_id = "your-production-database-id"
+
+[[env.staging.d1_databases]]
+binding = "DB"
+database_name = "caitu-metal-staging"
+database_id = "your-staging-database-id"
+
+# KV Namespaces for caching and rate limiting
+[[env.production.kv_namespaces]]
+binding = "CACHE_KV"
+id = "your-cache-kv-id"
+
+[[env.production.kv_namespaces]]
+binding = "RATE_LIMIT_KV"
+id = "your-rate-limit-kv-id"
+
+[[env.staging.kv_namespaces]]
+binding = "CACHE_KV"
+id = "your-staging-cache-kv-id"
+
+[[env.staging.kv_namespaces]]
+binding = "RATE_LIMIT_KV"
+id = "your-staging-rate-limit-kv-id"
+
+# R2 Storage for file uploads (optional)
+[[env.production.r2_buckets]]
+binding = "STORAGE"
+bucket_name = "caitu-metal-storage"
+
+[[env.staging.r2_buckets]]
+binding = "STORAGE"
+bucket_name = "caitu-metal-storage-staging"
+
+# Environment variables (use wrangler secret for sensitive data)
+[env.production.vars]
+ENVIRONMENT = "production"
+API_BASE_URL = "https://api.caitu-metal.com"
+FRONTEND_URL = "https://caitu-metal.com"
+GITHUB_REPO = "your-username/CaituMetal"
+
+[env.staging.vars]
+ENVIRONMENT = "staging"
+API_BASE_URL = "https://caitu-metal-api-staging.your-subdomain.workers.dev"
+FRONTEND_URL = "https://caitu-metal-staging.pages.dev"
+GITHUB_REPO = "your-username/CaituMetal"
+
+# Build configuration
+[build]
+command = "npm run build"
+cwd = "workers"
+
+# Durability guarantees for D1
+[env.production.durability_objects]
+[env.staging.durability_objects]

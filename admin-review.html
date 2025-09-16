@@ -355,33 +355,123 @@
         // 全局变量
         let allArticles = [];
         let currentArticle = null;
+        let authToken = null;
 
         // 页面加载时初始化
         document.addEventListener('DOMContentLoaded', function() {
-            // 检查管理员权限（简单的密码验证）
+            // 检查管理员权限（JWT认证）
             if (!checkAdminAuth()) {
-                return;
+                showLoginModal();
+            } else {
+                loadDashboardData();
             }
-            
-            loadArticles();
         });
 
-        // 简单的管理员验证
+        // JWT认证检查
         function checkAdminAuth() {
-            const saved = sessionStorage.getItem('adminAuth');
-            if (saved === 'authorized') {
-                return true;
-            }
+            const token = localStorage.getItem('admin_token');
+            if (!token) return false;
             
-            const password = prompt('请输入管理员密码：');
-            if (password === 'caitu2024admin') {
-                sessionStorage.setItem('adminAuth', 'authorized');
+            // 检查token是否过期
+            try {
+                const payload = JSON.parse(atob(token.split('.')[1]));
+                if (payload.exp * 1000 < Date.now()) {
+                    localStorage.removeItem('admin_token');
+                    return false;
+                }
+                authToken = token;
                 return true;
-            } else {
-                alert('密码错误！');
-                window.location.href = '/index.html';
+            } catch (error) {
+                localStorage.removeItem('admin_token');
                 return false;
             }
+        }
+
+        // 显示登录模态框
+        function showLoginModal() {
+            const modalHtml = `
+                <div id="loginModal" class="modal" style="display: block;">
+                    <div class="modal-content" style="max-width: 400px;">
+                        <div class="modal-header">
+                            <h3>管理员登录</h3>
+                        </div>
+                        <div class="modal-body">
+                            <form id="loginForm">
+                                <div class="form-group" style="margin-bottom: 20px;">
+                                    <label for="username">用户名:</label>
+                                    <input type="text" id="username" name="username" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 20px;">
+                                    <label for="password">密码:</label>
+                                    <input type="password" id="password" name="password" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="width: 100%;">登录</button>
+                            </form>
+                            <div id="loginError" style="color: red; margin-top: 10px; display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modalHtml);
+            
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+        }
+
+        // 处理登录
+        async function handleLogin(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const loginError = document.getElementById('loginError');
+            
+            try {
+                const response = await fetch('/api/admin/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok && result.success) {
+                    localStorage.setItem('admin_token', result.data.token);
+                    authToken = result.data.token;
+                    document.getElementById('loginModal').remove();
+                    loadDashboardData();
+                } else {
+                    loginError.textContent = result.message || '登录失败';
+                    loginError.style.display = 'block';
+                }
+            } catch (error) {
+                console.error('登录错误:', error);
+                loginError.textContent = '网络错误，请重试';
+                loginError.style.display = 'block';
+            }
+        }
+
+        // 登出
+        function logout() {
+            localStorage.removeItem('admin_token');
+            authToken = null;
+            location.reload();
+        }
+
+        // 加载仪表盘数据
+        async function loadDashboardData() {
+            // 添加登出按钮
+            const header = document.querySelector('.admin-header .admin-container');
+            if (!document.getElementById('logoutBtn')) {
+                header.insertAdjacentHTML('beforeend', `
+                    <button id="logoutBtn" class="btn btn-secondary" onclick="logout()" style="position: absolute; right: 20px; top: 20px;">
+                        <i class="fas fa-sign-out-alt"></i> 登出
+                    </button>
+                `);
+            }
+            
+            await loadArticles();
         }
 
         // 加载文章列表
@@ -393,9 +483,7 @@
             errorDiv.style.display = 'none';
             
             try {
-                // 这里应该调用Airtable API
-                // 现在先使用模拟数据
-                const articles = await fetchArticlesFromAirtable();
+                const articles = await fetchArticlesFromAPI();
                 allArticles = articles;
                 displayArticles(articles);
             } catch (error) {
@@ -403,43 +491,66 @@
                 errorDiv.textContent = '加载文章失败：' + error.message;
                 errorDiv.style.display = 'block';
                 container.innerHTML = '';
+                
+                // 如果是认证错误，重新登录
+                if (error.message.includes('401') || error.message.includes('认证')) {
+                    logout();
+                }
             }
         }
 
-        // 从Airtable获取文章（模拟）
-        async function fetchArticlesFromAirtable() {
-            // 模拟API延迟
-            await new Promise(resolve => setTimeout(resolve, 1000));
-            
-            // 模拟数据
-            return [
-                {
-                    id: 'rec1234567890',
-                    fields: {
-                        '文章标题': '不锈钢表面处理新技术探讨',
-                        '文章分类': '技术分享',
-                        '作者姓名': '张工程师',
-                        '作者邮箱': 'zhang@example.com',
-                        '审批状态': '待审批',
-                        'SEO描述': '本文介绍了最新的不锈钢表面处理技术，包括激光纹理化、等离子处理等先进工艺。',
-                        '关键词': ['不锈钢', '表面处理', '激光', '技术'],
-                        '投稿时间': '2024-09-11T03:22:00.000Z'
-                    }
-                },
-                {
-                    id: 'rec2345678901',
-                    fields: {
-                        '文章标题': '彩途金属2024年度质量管理升级',
-                        '文章分类': '公司动态',
-                        '作者姓名': '李经理',
-                        '作者邮箱': 'li@caitumetal.com',
-                        '审批状态': '已批准',
-                        'SEO描述': '彩途金属在2024年全面升级质量管理体系，引入智能化检测设备。',
-                        '关键词': ['质量管理', '升级', '智能化'],
-                        '投稿时间': '2024-09-10T08:15:00.000Z'
-                    }
+        // 从Cloudflare Workers API获取文章
+        async function fetchArticlesFromAPI() {
+            const response = await fetch('/api/admin/articles', {
+                method: 'GET',
+                headers: {
+                    'Authorization': `Bearer ${authToken}`,
+                    'Content-Type': 'application/json'
                 }
-            ];
+            });
+
+            if (!response.ok) {
+                if (response.status === 401) {
+                    throw new Error('认证失效，请重新登录');
+                }
+                const error = await response.json();
+                throw new Error(error.message || `HTTP ${response.status}`);
+            }
+
+            const result = await response.json();
+            if (!result.success) {
+                throw new Error(result.message || '获取文章失败');
+            }
+
+            // 转换API数据格式为前端使用格式
+            return result.data.articles.map(article => ({
+                id: article.uuid,
+                fields: {
+                    '文章标题': article.title,
+                    '文章分类': article.category?.name || '未分类',
+                    '作者姓名': article.author_name,
+                    '作者邮箱': article.author_email || '',
+                    '审批状态': getStatusLabel(article.status),
+                    'SEO描述': article.excerpt || article.meta_description || '',
+                    '关键词': article.keywords ? article.keywords.split(',').map(k => k.trim()) : [],
+                    '投稿时间': article.created_at,
+                    '文章内容': article.content,
+                    '缩略图URL': article.thumbnail_url,
+                    '原始状态': article.status
+                }
+            }));
+        }
+
+        // 状态标签转换
+        function getStatusLabel(status) {
+            const statusMap = {
+                'pending': '待审批',
+                'approved': '已批准',  
+                'rejected': '已拒绝',
+                'published': '已发布',
+                'draft': '草稿'
+            };
+            return statusMap[status] || status;
         }
 
         // 显示文章列表
@@ -578,11 +689,25 @@
             if (!confirm('确认批准此文章？')) return;
             
             try {
-                await updateArticleStatus(articleId, '已批准');
+                const response = await fetch(`/api/admin/articles/${articleId}/approve`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.message || '批准失败');
+                }
+
+                const result = await response.json();
                 alert('文章已批准！');
                 await loadArticles();
                 closeModal();
             } catch (error) {
+                console.error('批准失败:', error);
                 alert('操作失败：' + error.message);
             }
         }
@@ -593,11 +718,28 @@
             if (!reason) return;
             
             try {
-                await updateArticleStatus(articleId, '已拒绝', reason);
+                const response = await fetch(`/api/admin/articles/${articleId}/reject`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        reviewNotes: reason
+                    })
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.message || '拒绝失败');
+                }
+
+                const result = await response.json();
                 alert('文章已拒绝！');
                 await loadArticles();
                 closeModal();
             } catch (error) {
+                console.error('拒绝失败:', error);
                 alert('操作失败：' + error.message);
             }
         }
@@ -607,27 +749,27 @@
             if (!confirm('确认发布此文章到网站？')) return;
             
             try {
-                // 这里会触发GitHub Actions
-                await triggerPublish(articleId);
-                await updateArticleStatus(articleId, '已发布');
-                alert('文章发布流程已启动！');
+                const response = await fetch(`/api/admin/articles/${articleId}/publish`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.message || '发布失败');
+                }
+
+                const result = await response.json();
+                alert('文章发布成功！');
                 await loadArticles();
                 closeModal();
             } catch (error) {
+                console.error('发布失败:', error);
                 alert('发布失败：' + error.message);
             }
-        }
-
-        // 更新文章状态
-        async function updateArticleStatus(articleId, status, notes = '') {
-            // 模拟API调用
-            return new Promise(resolve => setTimeout(resolve, 500));
-        }
-
-        // 触发发布
-        async function triggerPublish(articleId) {
-            // 这里会调用GitHub API或Webhooks
-            return new Promise(resolve => setTimeout(resolve, 1000));
         }
 
         // 点击模态框外部关闭

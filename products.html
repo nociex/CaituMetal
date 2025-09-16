@@ -170,12 +170,12 @@
                 </button>
                 
                 <ul class="nav-menu">
-                    <li><a href="/" class="nav-link">首页</a></li>
-                    <li><a href="/about.html" class="nav-link">关于我们</a></li>
-                    <li><a href="/products.html" class="nav-link active">产品中心</a></li>
-                    <li><a href="/news.html" class="nav-link">新闻中心</a></li>
-                    <li><a href="/factory.html" class="nav-link">工厂实景</a></li>
-                    <li><a href="/contact.html" class="nav-link">联系我们</a></li>
+                    <li><a href="/" class="nav-link" data-i18n="nav.home">首页</a></li>
+                    <li><a href="/about.html" class="nav-link" data-i18n="nav.about">关于我们</a></li>
+                    <li><a href="/products.html" class="nav-link active" data-i18n="nav.products">产品中心</a></li>
+                    <li><a href="/news.html" class="nav-link" data-i18n="nav.news">媒体中心</a></li>
+                    <li><a href="/factory.html" class="nav-link" data-i18n="nav.factory">工厂实景</a></li>
+                    <li><a href="/contact.html" class="nav-link" data-i18n="nav.contact">联系我们</a></li>
                     
                     <li class="language-switcher">
                         <button class="lang-btn active" data-lang-switch="zh">中文</button>
@@ -202,22 +202,21 @@
                 <!-- Filter Buttons -->
                 <div class="product-filter">
                     <button class="filter-btn active" data-filter="all">全部产品</button>
-                    <button class="filter-btn" data-filter="mirror">镜面系列</button>
-                    <button class="filter-btn" data-filter="brushed">拉丝系列</button>
-                    <button class="filter-btn" data-filter="sandblasted">喷砂系列</button>
-                    <button class="filter-btn" data-filter="embossed">压花系列</button>
-                    <button class="filter-btn" data-filter="coated">镀钛系列</button>
-                    <button class="filter-btn" data-filter="plate">平板系列</button>
+                    <button class="filter-btn" data-filter="color-series">彩色板系列</button>
+                    <button class="filter-btn" data-filter="embossed">压花板系列</button>
+                    <button class="filter-btn" data-filter="coil-series">卷板系列</button>
+                    <button class="filter-btn" data-filter="steel-products">不锈钢制品</button>
                 </div>
                 
-                <!-- 镜面系列 -->
-                <div class="product-category" data-category="mirror">
+                <!-- 彩色板系列 -->
+                <div class="product-category" data-category="color-series">
                     <div class="category-header">
                         <div class="category-icon">
-                            <span style="color: white; font-size: 20px;">镜</span>
+                            <span style="color: white; font-size: 20px;">彩</span>
                         </div>
-                        <h2 class="category-title">镜面系列</h2>
+                        <h2 class="category-title">彩色板系列</h2>
                     </div>
+                    <p style="text-align: center; margin-bottom: 30px; color: #666;">整卷真空镀，整卷彩涂；颜色可定制：钛金、玉瑰金、黑钛、宝石蓝、香槟金、中国红等</p>
                     <div class="products-grid">
                         <div class="product-card" data-animate="fadeInUp">
                             <img src="/assets/images/products/mirror-8k.jpg" alt="精磨8K镜面钛金不锈钢板">
@@ -260,13 +259,15 @@
                     </div>
                 </div>
                 
-                <!-- 拉丝系列 -->
-                <div class="product-category" data-category="brushed">
+                <!-- 卷板系列 -->
+                <div class="product-category" data-category="coil-series">
                     <div class="category-header">
                         <div class="category-icon">
-                            <span style="color: white; font-size: 20px;">拉</span>
+                            <span style="color: white; font-size: 20px;">卷</span>
                         </div>
-                        <h2 class="category-title">拉丝系列</h2>
+                        <h2 class="category-title">卷板系列</h2>
+                    </div>
+                    <p style="text-align: center; margin-bottom: 30px; color: #666;">銢种类型：200系、300系、400系；卷重范围：4-20T；厚度范围：0.25-3.0mm；宽度范围：510-1300mm</p>
                     </div>
                     <div class="products-grid">
                         <div class="product-card" data-animate="fadeInUp">
@@ -310,13 +311,15 @@
                     </div>
                 </div>
                 
-                <!-- 喷砂系列 -->
-                <div class="product-category" data-category="sandblasted">
+                <!-- 不锈钢制品 -->
+                <div class="product-category" data-category="steel-products">
                     <div class="category-header">
                         <div class="category-icon">
-                            <span style="color: white; font-size: 20px;">砂</span>
+                            <span style="color: white; font-size: 20px;">制</span>
                         </div>
-                        <h2 class="category-title">喷砂系列</h2>
+                        <h2 class="category-title">不锈钢制品</h2>
+                    </div>
+                    <p style="text-align: center; margin-bottom: 30px; color: #666;">不锈钢橱柜/衣柜/壁龛/展示柜/成品柜等成品；不锈钢屏风、电梯门套成品板材等</p>
                     </div>
                     <div class="products-grid">
                         <div class="product-card" data-animate="fadeInUp">
@@ -397,8 +400,7 @@
                     </div>
                 </div>
                 
-                <!-- 镀钛系列 -->
-                <div class="product-category" data-category="coated">
+                <!-- 删除原镀钛系列，并入彩色板系列 -->
                     <div class="category-header">
                         <div class="category-icon">
                             <span style="color: white; font-size: 20px;">钛</span>
@@ -520,7 +522,7 @@
     
     <!-- JavaScript -->
     <script src="/assets/js/main.js"></script>
-    <script src="/assets/js/language-switcher.js"></script>
+    <script src="/assets/js/lang.js?v=1.0"></script>
     <script src="/assets/js/lazy-load.js"></script>
     <script>
         // 产品筛选功能
@@ -541,7 +543,16 @@
                         categories.forEach(cat => cat.style.display = 'block');
                     } else {
                         categories.forEach(cat => {
-                            if (cat.getAttribute('data-category') === filter) {
+                            const categoryName = cat.getAttribute('data-category');
+                            // 映射新旧分类关系
+                            const categoryMap = {
+                                'color-series': ['mirror', 'brushed', 'coated'],
+                                'coil-series': ['plate'],
+                                'steel-products': ['sandblasted']
+                            };
+
+                            if (categoryName === filter ||
+                                (categoryMap[filter] && categoryMap[filter].includes(categoryName))) {
                                 cat.style.display = 'block';
                             } else {
                                 cat.style.display = 'none';
