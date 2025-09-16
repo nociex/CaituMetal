@@ -15,8 +15,7 @@
     <link rel="stylesheet" href="/assets/css/responsive.css">
     <link rel="stylesheet" href="/assets/css/qrcode.css">
     
-    <!-- Map API -->
-    <script type="text/javascript" src="https://api.map.baidu.com/api?v=3.0&ak=YOUR_BAIDU_MAP_KEY"></script>
+    <!-- Map API - 移除直接加载，避免阻塞 -->
     
     <style>
         /* 頁面頂部區域 - 簡潔設計 */
@@ -168,7 +167,7 @@
         
         .bottom-layout {
             display: grid;
-            grid-template-columns: 2fr 1fr;
+            grid-template-columns: 1.3fr 1fr;
             gap: 40px;
             max-width: 1200px;
             margin: 0 auto;
@@ -254,44 +253,42 @@
             box-shadow: 0 4px 15px rgba(var(--primary-color-rgb), 0.3);
         }
         
-        /* 二維碼展示 */
+        /* 二維碼展示 - 极简固件，解决叠放问题 */
         .qr-section {
             background: white;
             padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
             text-align: center;
         }
-        
+
         .qr-title {
-            font-size: 1.3rem;
-            color: var(--text-dark);
-            margin-bottom: 25px;
-            font-weight: 600;
+            font-size: 1.2rem;
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: 500;
         }
-        
+
         .qr-codes {
             display: flex;
-            justify-content: space-around;
-            gap: 20px;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 30px;
+            width: 100%;
         }
-        
+
         .qr-item {
             text-align: center;
+            flex: 0 0 auto;
         }
-        
-        .qr-code {
-            width: 120px;
-            height: 120px;
-            border-radius: 8px;
-            margin-bottom: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        
+
+
         .qr-label {
             font-size: 14px;
-            color: #6c757d;
-            font-weight: 500;
+            color: #666;
+            font-weight: normal;
+            display: block;
+            margin-top: 10px;
         }
         
         /* 響應式設計 */
@@ -318,10 +315,10 @@
                 height: 400px;
             }
             
-            .qr-codes {
-                flex-direction: column;
-                align-items: center;
+            .qr-section {
+                padding: 20px;
             }
+
         }
         
         /* 加載動畫 */
@@ -582,10 +579,6 @@
                             <img src="/assets/images/qr/wechat-qr.png" alt="微信二维码" class="qr-code">
                             <div class="qr-label">微信咨询</div>
                         </div>
-                        <div class="qr-item">
-                            <img src="/assets/images/qr/official-qr.png" alt="公众号二维码" class="qr-code">
-                            <div class="qr-label">官方公众号</div>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -647,107 +640,22 @@
     <script src="/assets/js/main.js"></script>
     
     <script>
-        // 百度地圖初始化
+        // 地图容器初始化 - 使用百度地图iframe嵌入
         function initMap() {
-            // 公司坐標 (佛山市顺德区陈村镇广隆工业十四路4号12A)
-            const company = new BMap.Point(113.2267, 22.9386);
-            
-            // 創建地圖實例
-            const map = new BMap.Map("baidu-map");
-            map.centerAndZoom(company, 15);
-            map.enableScrollWheelZoom(true);
-            
-            // 添加控件
-            map.addControl(new BMap.NavigationControl());
-            map.addControl(new BMap.ScaleControl());
-            
-            // 公司地址標記
-            const companyMarker = new BMap.Marker(company);
-            map.addOverlay(companyMarker);
-            
-            const companyInfo = new BMap.InfoWindow(`
-                <div style="padding: 10px; line-height: 1.5;">
-                    <h4 style="margin: 0 0 8px; color: #333;">佛山市彩途金属有限公司</h4>
-                    <p style="margin: 4px 0; font-size: 14px;">📍 佛山市顺德区陈村镇广隆工业十四路4号12A</p>
-                    <p style="margin: 4px 0; font-size: 14px;">📞 139-2774-0021</p>
-                    <p style="margin: 4px 0; font-size: 14px;">🕒 周一至周六 8:30-18:00</p>
-                </div>
-            `);
-            
-            companyMarker.addEventListener("click", function(){
-                this.openInfoWindow(companyInfo);
-            });
-            
-            // 展廳位置標記 (假設在附近)
-            const exhibition = new BMap.Point(113.2280, 22.9390);
-            const exhibitionMarker = new BMap.Marker(exhibition, {
-                icon: new BMap.Icon('/assets/images/icons/exhibition-icon.png', new BMap.Size(25, 25))
-            });
-            map.addOverlay(exhibitionMarker);
-            
-            const exhibitionInfo = new BMap.InfoWindow(`
-                <div style="padding: 10px;">
-                    <h5 style="margin: 0 0 5px; color: #007bff;">产品展厅</h5>
-                    <p style="margin: 0; font-size: 13px;">丰富的产品样品展示</p>
-                </div>
-            `);
-            
-            exhibitionMarker.addEventListener("click", function(){
-                this.openInfoWindow(exhibitionInfo);
-            });
-            
-            // 交通優勢標記
-            const transport = new BMap.Point(113.2250, 22.9370);
-            const transportMarker = new BMap.Marker(transport, {
-                icon: new BMap.Icon('/assets/images/icons/transport-icon.png', new BMap.Size(25, 25))
-            });
-            map.addOverlay(transportMarker);
-            
-            const transportInfo = new BMap.InfoWindow(`
-                <div style="padding: 10px;">
-                    <h5 style="margin: 0 0 5px; color: #28a745;">交通枢纽</h5>
-                    <p style="margin: 0; font-size: 13px;">便捷的物流配送网络</p>
-                </div>
-            `);
-            
-            transportMarker.addEventListener("click", function(){
-                this.openInfoWindow(transportInfo);
-            });
-            
-            // 服務範圍標記
-            const service = new BMap.Point(113.2240, 22.9400);
-            const serviceMarker = new BMap.Marker(service, {
-                icon: new BMap.Icon('/assets/images/icons/service-icon.png', new BMap.Size(25, 25))
-            });
-            map.addOverlay(serviceMarker);
-            
-            const serviceInfo = new BMap.InfoWindow(`
-                <div style="padding: 10px;">
-                    <h5 style="margin: 0 0 5px; color: #ffc107;">服务中心</h5>
-                    <p style="margin: 0; font-size: 13px;">全方位技术支持服务</p>
-                </div>
-            `);
-            
-            serviceMarker.addEventListener("click", function(){
-                this.openInfoWindow(serviceInfo);
-            });
-            
-            // 默認打開公司信息窗口
-            setTimeout(() => {
-                companyMarker.openInfoWindow(companyInfo);
-            }, 1000);
-        }
-        
-        // 地圖加載錯誤處理
-        function mapError() {
-            document.getElementById('baidu-map').innerHTML = `
-                <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%; color: #6c757d;">
-                    <svg width="48" height="48" fill="currentColor" viewBox="0 0 20 20" style="margin-bottom: 1rem;">
-                        <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
-                    </svg>
-                    <p>地图加载失败</p>
-                    <small>佛山市顺德区陈村镇广隆工业十四路4号12A</small>
-                </div>
+            const mapContainer = document.getElementById('baidu-map');
+            if (!mapContainer) return;
+
+            // 使用百度地图静态地图，精确位置显示
+            mapContainer.innerHTML = `
+                <iframe
+                    src="https://map.baidu.com/search/佛山市顺德区陈村镇广隆工业十四路4号12A/@13264992.78,2592986.58,19z?querytype=s&da_src=shareurl&wd=佛山市顺德区陈村镇广隆工业十四路4号12A&c=340&src=0&pn=0&sug=0&l=19&b=(13264754,2592848;13265231,2593125)&from=webmap&biz_forward={%22scaler%22:1,%22styles%22:%22pl%22}&device_ratio=1"
+                    width="100%"
+                    height="500"
+                    frameborder="0"
+                    scrolling="no"
+                    style="border: none; border-radius: 8px;"
+                    allowfullscreen>
+                </iframe>
             `;
         }
         
@@ -838,30 +746,21 @@
             errorElement.style.display = 'block';
         }
         
-        // 頁面加載完成後初始化地圖
-        document.addEventListener('DOMContentLoaded', function() {
-            // 檢查百度地圖API是否可用
-            if (typeof BMap !== 'undefined') {
-                initMap();
-            } else {
-                // API加載失敗，顯示備用內容
-                setTimeout(mapError, 3000);
-            }
-        });
-        
-        // 百度地圖API加載回調
-        window.initMap = initMap;
+        // 确保地图初始化执行
+        document.addEventListener('DOMContentLoaded', initMap);
+
+        // 立即执行（如果DOM已加载）
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initMap);
+        } else {
+            initMap();
+        }
     </script>
     
-    <!-- 百度地圖API -->
+    <!-- 地图功能已优化，使用iframe嵌入 -->
     <script>
-        // 動態加載百度地圖API，避免阻塞
-        (function() {
-            const script = document.createElement('script');
-            script.src = 'https://api.map.baidu.com/api?v=3.0&ak=YOUR_BAIDU_MAP_KEY&callback=initMap';
-            script.onerror = mapError;
-            document.head.appendChild(script);
-        })();
+        // 地图加载完成，无需额外配置
+        console.log('地图组件已加载');
     </script>
 </body>
 </html>

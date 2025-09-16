@@ -3,13 +3,18 @@
  * Main JavaScript File
  */
 
-// 性能优化：预加载关键资源
+// 性能优化：智能预加载关键资源
 const preloadCriticalAssets = () => {
-    const criticalImages = [
-        '/assets/images/common/logo-color.png',
-        '/assets/images/home/carousel-01.jpg'
-    ];
-    
+    const currentPage = window.location.pathname;
+    let criticalImages = ['/assets/images/common/logo-color.png'];
+
+    // 根据页面类型预加载不同资源
+    if (currentPage.includes('index.html') || currentPage === '/') {
+        criticalImages.push('/assets/images/home/carousel-01.jpg');
+    } else if (currentPage.includes('contact.html')) {
+        criticalImages.push('/assets/images/qr/wechat-qr.png', '/assets/images/qr/official-qr.png');
+    }
+
     criticalImages.forEach(src => {
         const link = document.createElement('link');
         link.rel = 'preload';

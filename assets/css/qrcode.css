@@ -92,12 +92,17 @@
     pointer-events: all;
 }
 
-/* 二维码图片 */
+/* 二维码图片 - 保持原图比例 */
 .qr-popup img {
     width: 180px;
-    height: 180px;
+    max-width: 100%;
+    height: auto;
     display: block;
     margin: 0 auto 10px;
+    /* 确保图片质量 */
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    object-fit: contain;
 }
 
 /* 二维码标题 */
@@ -196,7 +201,8 @@
     
     .qr-popup img {
         width: 150px;
-        height: 150px;
+        height: auto;
+        /* 移动端保持比例 */
     }
     
     .back-to-top {
@@ -220,7 +226,8 @@
 
 .qr-simple .qr-code {
     width: 120px;
-    height: 120px;
+    max-width: 120px;
+    height: auto;
     padding: 10px;
     background: white;
     border-radius: 8px;
@@ -228,7 +235,11 @@
 
 .qr-simple .qr-code img {
     width: 100%;
-    height: 100%;
+    height: auto;
+    /* 确保简化版二维码质量 */
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    object-fit: contain;
 }
 
 .qr-simple .qr-info {
