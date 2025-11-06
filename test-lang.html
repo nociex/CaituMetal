@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>语言切换测试</title>
+    <style>
+        body { padding: 50px; font-family: Arial; }
+        .lang-btn {
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            border: 1px solid #ccc;
+            background: #fff;
+        }
+        .lang-btn.active {
+            background: #007bff;
+            color: white;
+        }
+        [data-lang] {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <h1>语言切换测试页面</h1>
+
+    <div>
+        <button class="lang-btn active" data-lang-switch="zh">中文</button>
+        <button class="lang-btn" data-lang-switch="en">English</button>
+    </div>
+
+    <div data-lang="zh">
+        <h2>中文内容</h2>
+        <p>这是中文内容</p>
+        <p data-i18n="nav.home">首页</p>
+        <p data-i18n="nav.about">关于我们</p>
+    </div>
+
+    <div data-lang="en" style="display: none;">
+        <h2>English Content</h2>
+        <p>This is English content</p>
+    </div>
+
+    <script src="/assets/js/lang.js?v=1.0"></script>
+
+    <script>
+        // 调试输出
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('页面加载完成');
+            console.log('LanguageSwitcher对象:', typeof LanguageSwitcher);
+
+            // 监听点击事件
+            document.querySelectorAll('[data-lang-switch]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    console.log('按钮被点击:', e.target.getAttribute('data-lang-switch'));
+                });
+            });
+        });
+    </script>
+</body>
+</html>

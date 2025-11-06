@@ -1,94 +1,28 @@
-# OS generated files
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
-
-# Editor directories and files
-.idea
-.vscode
-*.swp
-*.swo
-*~
-
-# Logs
-*.log
-
-# Temporary files
-*.tmp
-*.temp
-
-# Original files (development only)
-_original_files/
-
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-
-# Node (if using any build tools later)
-node_modules/
-dist/
-.env.local
-.env.*.local
-
-# Cloudflare
-.wrangler/
-.dev.vars
-
-# Environment variables
-.env
-.env.production
-.env.development
-
-# Test files (keep for development)
-test-*.js
-test-*.html
-
-# Package manager
-package-lock.json
-yarn.lock
-
-# Build outputs
-build/
-dist/
-out/
-
-# IDE files
-*.sublime-project
-*.sublime-workspace
-
-# Backup files
-*.bak
+# 备份文件
 *.backup
 
-# Runtime files
-*.pid
-*.seed
-*.pid.lock
+# 临时脚本（已完成任务）
+convert_to_webp.sh
+batch_convert_webp.sh
+check_*.sh
+update_images_to_picture.js
 
-# Coverage directory used by tools like istanbul
-coverage/
-
-# Dependency directories
-bower_components/
-
-# Optional npm cache directory
-.npm
-
-# Optional REPL history
-.node_repl_history
+# 临时文档（可以删除，信息已在正式文档中）
+网站修改意见-9.5 - 飞书云文档*
+新建 DOCX 文档*
 
 # macOS
+.DS_Store
 .AppleDouble
 .LSOverride
 
-# Windows
-Desktop.ini
-$RECYCLE.BIN/
+# Node
+node_modules/
+npm-debug.log*
 
-# Linux
-*~
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+

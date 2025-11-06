@@ -658,7 +658,10 @@
                 <div class="article-layout">
                     <!-- Main Content -->
                     <article class="article-main">
-                        <img id="articleImage" src="/assets/images/news/default-news.jpg" alt="新闻配图" class="article-image">
+                        <picture>
+                <source srcset="/assets/images/news/default-news.webp" type="image/webp">
+                <img src="/assets/images/news/default-news.jpg" alt="新闻配图" id="articleImage"   class="article-image">
+            </picture>
                         
                         <div class="article-body">
                             <!-- Article Content -->
@@ -971,8 +974,11 @@
                 container.innerHTML = relatedArticles.map(article => 
                     `<div class="related-item">
                         <a href="/news-detail.html?id=${article.id}" class="related-link">
-                            <img src="${article.image}" alt="${article.title}" class="related-image" 
-                                 onerror="this.src='/assets/images/news/default-news.jpg'">
+                            <picture>
+                <source srcset="/assets/images/news/default-news.webp" type="image/webp">
+                <img src="/assets/images/news/default-news.jpg" alt="${article.title}" class="related-image" 
+                                 onerror="this.">
+            </picture>
                             <div class="related-content">
                                 <h4 class="related-title">${article.title}</h4>
                                 <div class="related-date">${NewsData.formatDate(article.publishDate)}</div>
@@ -1004,8 +1010,11 @@
                 container.innerHTML = latestArticles.slice(0, 4).map(article => 
                     `<div class="related-item">
                         <a href="/news-detail.html?id=${article.id}" class="related-link">
-                            <img src="${article.image}" alt="${article.title}" class="related-image" 
-                                 onerror="this.src='/assets/images/news/default-news.jpg'">
+                            <picture>
+                <source srcset="/assets/images/news/default-news.webp" type="image/webp">
+                <img src="/assets/images/news/default-news.jpg" alt="${article.title}" class="related-image" 
+                                 onerror="this.">
+            </picture>
                             <div class="related-content">
                                 <h4 class="related-title">${article.title}</h4>
                                 <div class="related-date">${NewsData.formatDate(article.publishDate)}</div>
